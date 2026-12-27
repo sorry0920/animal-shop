@@ -160,7 +160,8 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .slots span,.tiles button{min-width:clamp(44px,8vw,72px);height:clamp(48px,11dvh,76px);padding:0 clamp(4px,1vw,14px);border-radius:14px;font:700 clamp(26px,6dvh,42px)/1 var(--en);display:grid;place-items:center}
 .slots span{background:#8f4a27;color:#fff;box-shadow:inset 0 4px 0 #6b351b}
 .slots span.next{outline:4px solid var(--sun)}
-.slots span.full{background:#fff;color:var(--ink);box-shadow:none}
+.slots span.gap{margin-left:clamp(8px,2vw,20px)}#word u{text-decoration-thickness:3px;text-underline-offset:.16em}
+.slots span.full{background:#fff;color:var(--ink);box-shadow:none}.slots span.full.p1{color:#c22f27}
 .tiles button{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #c99700}
 .tiles button.used{visibility:hidden}
 .tiles button.bad{animation:no .4s}
@@ -512,7 +513,7 @@ const full=k=>WORDS[k].a+k;
 
 /* ---------- 紀錄（只存在這個瀏覽器） ---------- */
 const SAVE='animal-street-v1';
-const fresh=()=>({words:{},says:{},played:{},games:0,decos:[],coins:0,shops:{},voice:'',spk:'soft',store:null,rate:.8});
+const fresh=()=>({words:{},says:{},played:{},games:0,decos:[],coins:0,shops:{},voice:'',spk:'soft',store:null,rate:.8,steps:{}});
 let db=fresh();
 try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&typeof s==='object')db={...fresh(),...s}}catch{}
 const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(db))}catch{}};
@@ -723,15 +724,35 @@ async function give(k,direct){
 }
 
 /* 拼字：先拼音節塊，會了再拼字母 */
-function spell(k){
-  const W=WORDS[k],easy=level(k,'spell')<2&&W.parts.length>1||k.length>8||k.includes(' '),goal=easy?W.parts:[...k],fixed=x=>/^[-' .]$/.test(x);
+const letters=k=>k.replace(/[-' .]/g,'').length;
+// 三步拼字：課本和低年級、7 個字母以內的字；更長的先停在拼音塊
+const canStep=k=>canSpell(k)&&letters(k)<8&&!k.includes(' ');
+// 看著拼時，一起發一個音的字母畫底線
+const TEAM=/eigh|igh|sh|ch|th|wh|ck|ng|ph|ee|ea|oo|ou|ow|ai|ay|oa|oi|oy|aw|ar|er|ir|or|ur|ey|ie|ue|ew|ll|ss|tt|gg|kn|wr/g;
+const model=k=>WORDS[k].parts.map((p,i)=>`<span class="p${i%2}">${/^(orange|papaya)$/.test(k)?p:p.replace(TEAM,'<u>$&</u>')}</span>`).join('');
+const NEAR={b:'dp',d:'bt',p:'bq',t:'df',c:'ks',k:'cg',g:'jk',j:'gy',m:'nw',n:'mr',s:'zc',z:'sx',f:'vt',v:'fw',l:'rt',r:'lw',w:'vm',h:'nk',x:'sz',y:'jv',q:'pg'};
+// 遮起來拼時多放兩個字母：一個母音、一個容易混淆的子音
+function decoys(k){
+  const l=k.toLowerCase(),no=x=>!l.includes(x),v=shuffle([...'aeiou'].filter(no))[0],c=shuffle([...new Set([...l].flatMap(x=>[...(NEAR[x]||'')]))].filter(no))[0]||shuffle([...'bdmnst'].filter(no))[0];
+  return[v,c].map(x=>k===k.toUpperCase()?x.toUpperCase():x);
+}
+const STEP={1:'第 1 步：拼音塊',2:'第 2 步：看著上面的字拼',3:'第 3 步：遮起來，自己拼'};
+async function spellSteps(k,A,again){ // 會了的字直接從第 3 步開始；第 3 步拼錯過，下次從第 2 步練
+  const from=db.steps[k]||1,blocks=WORDS[k].parts.some(p=>p.length>1)&&WORDS[k].parts.length>1;let first=true;
+  if(!canStep(k)){tip('聽一聽，用拼音塊拼出來');return A(spell(k,1))}
+  for(const n of[1,2,3])if(n>=from&&(n>1||blocks)){tip(STEP[n]);showWord(n===2?model(k):'');first=await A(spell(k,n))}
+  if(!again){db.steps[k]=first?3:2;save()}return first;
+}
+function spell(k,n=0){ // n：三步拼字的第幾步；0 是中、高年級原本的拼法
+  const W=WORDS[k],easy=n?n===1&&W.parts.length>1:level(k,'spell')<2&&W.parts.length>1||k.length>8||k.includes(' '),goal=easy?W.parts:[...k],own=easy?[]:W.parts.flatMap((p,i)=>[...p].map((_,j)=>[i%2,i&&!j])),fixed=x=>/^[-' .]$/.test(x);
   let extra=[];
   if(easy){const pool=sibs(k).flatMap(x=>WORDS[x].parts).filter(p=>!k.includes(p)&&!fixed(p)&&Math.abs(p.length-goal[0].length)<2);extra=shuffle([...new Set(pool)]).slice(0,1)}
+  if(n===3)extra=decoys(k);
   let tiles=[...goal.filter(x=>!fixed(x)),...extra],t=0;do tiles=shuffle(tiles);while(tiles.join('')===goal.filter(x=>!fixed(x)).join('')&&++t<30);
   return new Promise(res=>{
     const me=run;let at=0,miss=0,row=0,done=false;cur={say:k,reveal:()=>showWord(colored(k)),res};open=true;replays=0;
-    const s=$('shelf');s.className='spell'+(k.length>7?' lots':'');
-    s.innerHTML=`<div class="slots" lang="en">${goal.map(x=>`<span class="${fixed(x)?'full':''}">${fixed(x)?x:''}</span>`).join('')}</div><div class="tiles" lang="en"></div>`;
+    const s=$('shelf');s.className='spell'+(k.length>7?' lots':'');s.dataset.step=n;
+    s.innerHTML=`<div class="slots" lang="en">${goal.map((x,i)=>`<span class="${fixed(x)?'full':''}${n===2&&own[i]?.[1]?' gap':''}">${fixed(x)?x:''}</span>`).join('')}</div><div class="tiles" lang="en"></div>`;
     const slots=[...s.firstChild.children],box=s.lastChild;
     const next=()=>{while(at<goal.length&&fixed(goal[at]))at++;slots.forEach((e,i)=>e.classList.toggle('next',i===at))};
     for(const x of tiles){
@@ -739,8 +760,9 @@ function spell(k){
       b.onclick=async()=>{
         if(done||b.classList.contains('used'))return;
         if(x===goal[at]){
-          b.classList.add('used');box.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));slots[at].textContent=x;slots[at].classList.add('full');at++;row=0;next();
+          b.classList.add('used');box.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));slots[at].textContent=x;slots[at].classList.add('full');if(n>1&&own[at][0])slots[at].classList.add('p1');at++;row=0;next();
           if(at<goal.length){sPop();if(x.length===1&&goal.length>2){nudge();speak(x.toUpperCase()+'.')}return}
+          if((n===1||n===2)&&canStep(k)){done=true;open=false;hush();sYes();await wait(300);if(me!==run)return;await speak(k);if(me!==run)return;await wait(350);if(me!==run)return;return res(!miss)}
           done=true;open=false;hush();sYes();$('guest').className='yes';showWord(colored(k)+` <span style="font-family:var(--ui);font-size:.7em">${W.zh}</span>`);say2(`拼對了，${k}，${W.zh}`);
           await wait(350);if(me!==run)return;await speak(k,.25);if(me!==run)return;await wait(250);if(me!==run)return;await speak(k);if(me!==run)return;await wait(mute?1200:600);if(me!==run)return;
           $('guest').className='';res(!miss);
@@ -748,7 +770,7 @@ function spell(k){
           if(row>1){[...box.children].find(e=>e.textContent===goal[at]&&!e.classList.contains('used'))?.classList.add('glow')}else if(!mute)ask(.25)}
       };box.append(b);
     }
-    next();if(mute)cur.reveal();ask(0);
+    next();if(mute&&n!==2)cur.reveal();ask(0);
   });
 }
 
@@ -768,9 +790,10 @@ async function play(units,review){
     const keeper=review?'frog':UNITS[units[0]].pet;
     // 拼
     step('spell');shelf([]);await showGuest(keeper,A);
-    for(const k of weakest(ks,'spell',n)){
-      showWord('');showHint(WORDS[k].art);$('say').hidden=false;$('bubble').className='';tip(done<=1?'聽一聽，把單字拼出來':'');
-      const first=await A(spell(k));mark(k,'spell',first);pay(first);if(first)got.add(k);tick('spell');tip('');$('bubble').className='hide';await A(wait(200));
+    const todo=weakest(ks,'spell',n).map(k=>[k]);
+    for(const[k,again]of todo){ // 遮起來拼錯的字，最後再練一次
+      showWord('');showHint(WORDS[k].art);$('say').hidden=false;$('bubble').className='';
+      const first=await A(spellSteps(k,A,again));if(!again){mark(k,'spell',first);won+=3;earn(3);if(first)got.add(k);else todo.push([k,true]);tick('spell')}tip('');$('bubble').className='hide';await A(wait(200));
     }
     // 讀：先不給聲音，要自己念出來
     step('read');let i=0;
@@ -805,7 +828,7 @@ function pickWords(l){ // 最多兩個還不熟的，其餘是新字；都學過
 }
 async function playWords(list,view,review){
   const me=++run,A=async p=>{const r=await p;if(me!==run)throw STOP;return r};
-  closeRoom();purse();backTo=view;byTopic=true;playing=true;let won=0,done=0;const pay=ok=>{const c=ok?2:1;won+=c;earn(c)},got=new Set(),ks=pickWords(list),sp=ks.filter(canSpell),total=1+ks.length*2+sp.length;
+  closeRoom();purse();backTo=view;byTopic=true;playing=true;let won=0,done=0;const pay=ok=>{const c=ok?2:1;won+=c;earn(c)},got=new Set(),ks=pickWords(list),low=ks.every(k=>TOP[k].g===1),sp=low?ks.filter(canSpell).map(k=>[k,(seenWord(k)&&level(k,'spell')<2?0:9)+letters(k)]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>x[0]):ks.filter(canSpell),total=1+ks.length*2+sp.length;
   const step=s=>{$('prog').firstChild.textContent=NAME[s];$('prog').lastChild.style.setProperty('--p',done/total*100+'%')},tick=s=>{done++;step(s)};
   $('street').hidden=$('end').hidden=$('talk').hidden=true;$('home').hidden=$('prog').hidden=$('counter').hidden=$('yard').hidden=false;$('guest').className='out';$('bubble').className='hide';shelf([]);step('learn');
   try{
@@ -813,12 +836,13 @@ async function playWords(list,view,review){
     if(!review)await A(learn(null,ks));tick('learn');const bag=shuffle(Object.keys(PETS));
     for(const kind of ['listen','read','spell']){
       step(kind);shelf([]);await showGuest(bag.pop(),A);let i=0;
-      for(const k of shuffle(kind==='spell'?sp:ks)){
+      const todo=shuffle(kind==='spell'?sp:ks).map(k=>[k]),steps=low&&kind==='spell';
+      for(const[k,again]of todo){
         let first;const t=full(k),show=()=>showWord(WORDS[k].a+colored(k));
-        if(kind==='spell'){showWord('');showHint(WORDS[k].art);$('say').hidden=false;$('bubble').className='';tip(i++?'':'聽一聽，把單字拼出來');first=await A(spell(k))}
+        if(kind==='spell'){showWord('');showHint(WORDS[k].art);$('say').hidden=false;$('bubble').className='';tip(i++||steps?'':'聽一聽，把單字拼出來');first=await A(steps?spellSteps(k,A,again):spell(k));if(steps&&!first&&!again)todo.push([k,true])}
         else{const read=kind==='read';showHint('');showWord(read?t:'');$('say').hidden=read;$('bubble').className='';tip(i++?'':read?'自己念念看，是哪一個意思？':'聽一聽，是哪一個？');
           first=await A(choose({opts:shuffle([k,...others(k,3)]),right:k,say:t,silent:read,praise:t,reveal:show,win:show,onMiss:(m,x)=>{show();label(x,x)}}))}
-        mark(k,kind,first);pay(first);if(first)got.add(k);tick(kind);tip('');$('bubble').className='hide';await A(wait(200));
+        if(!again){mark(k,kind,first);if(steps){won+=3;earn(3)}else pay(first);if(first)got.add(k);tick(kind)}tip('');$('bubble').className='hide';await A(wait(200));
       }
     }
     $('guest').className='gone';shelf([]);await A(wait(400));db.games++;save();finish([...got],null,review,won);
@@ -1224,7 +1248,7 @@ function drawVoices(){
 }
 function drawParent(){
   const T=['沒練過','還不熟','答對','熟悉'],C=['','','mid','good'];
-  $('parSum').textContent=`「學會」是指拼、讀、聽最近一次都一次答對。玩完 ${db.games} 次，餐廳送出 ${db.store?.sold||0} 份餐點。`;
+  $('parSum').textContent=`「學會」是指拼、讀、聽最近一次都一次答對。課本和低年級分三步練拼字：拼音塊、看著拼、遮起來拼；最後一步第一次就對才算學會。玩完 ${db.games} 次，餐廳送出 ${db.store?.sold||0} 份餐點。`;
   drawVoices();
   const weakBox=ks=>{const w=ks.filter(k=>seenWord(k)&&Object.keys(SKILLS).some(s=>level(k,s)===1));return `<p class="fine">${w.length?`還不熟的 ${w.length} 個字${w.length>40?'（列出 40 個）':''}：`:'目前沒有答錯的字'}</p>`+(w.length?`<div class="weak">${w.slice(0,40).map(k=>`<span><span class="en" lang="en">${k}</span> ${WORDS[k].zh}</span>`).join('')}</div>`:'')};
   $('stats').innerHTML=Object.entries(GRADES).map(([g,G])=>{const ks=gradeKeys(+g);return `<h3>${G.zh}單字：${count(ks)}，練過 ${ks.filter(seenWord).length}</h3>${weakBox(ks)}`}).join('')+Object.entries(UNITS).map(([u,U])=>`<h3>課本第 ${U.n} 課 ${U.les}</h3><table><thead><tr><th>單字</th>${Object.values(SKILLS).map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${keysOf(u).map(k=>`<tr><td><span class="en" lang="en">${k}</span> ${WORDS[k].zh}</td>${Object.keys(SKILLS).map(s=>{const l=level(k,s);return `<td><span class="tag ${C[l]}">${T[l]}</span></td>`}).join('')}</tr>`).join('')}</tbody></table><table><thead><tr><th>句子</th><th>念過</th><th>意思</th></tr></thead><tbody>${U.says.map(([t,z])=>{const r=db.says[t]||{read:0,mean:[]};return `<tr><td><span class="en" lang="en">${t}</span> ${z}</td><td>${r.read} 次</td><td><span class="tag ${r.mean.length?r.mean.at(-1)?'good':'':''}">${r.mean.length?r.mean.at(-1)?'懂了':'還不熟':'沒練過'}</span></td></tr>`}).join('')}</tbody></table>`).join('');
