@@ -246,7 +246,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .bob{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%}
 /* 快速走到各部門 */
 #nav{display:flex;gap:6px;justify-content:center;flex:0 0 auto}#nav button{width:clamp(50px,13.6vw,66px);height:52px;padding:3px 0 0;border-radius:12px;background:#fff;font-size:13px;font-weight:700;line-height:1.2}#nav svg{height:27px;width:27px;display:block;margin:0 auto}
-#nav .need{background:var(--sun);box-shadow:0 0 0 3px #fff}
+#nav [hidden]{display:none}#nav .need{background:var(--sun);box-shadow:0 0 0 3px #fff}
 #order{display:flex;align-items:center;gap:6px;background:#fff;border-radius:16px;padding:3px 12px;min-height:50px;font-weight:700;font-size:17px}#order i{position:relative;width:44px;height:44px;border-radius:10px;padding:3px}#order svg{width:100%;height:100%;display:block}#order .has{background:var(--sun)}#order .ok{background:#c9efdc}
 #go2{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center}#goStore{display:flex;align-items:center;gap:10px;min-height:60px;padding:0 28px 0 16px;background:var(--red);color:#fff;box-shadow:0 6px 0 #9c2720;font-size:clamp(20px,3.8dvh,28px)}#goStore svg{height:52px;width:auto;margin-top:-8px;overflow:visible}
 #streetTip{margin:0;font-size:18px;font-weight:700;background:#ffffffd9;border-radius:12px;padding:4px 14px}
@@ -294,6 +294,10 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .actor.sit::before{display:none}.actor.eat .body{animation:eat .5s infinite alternate}@keyframes eat{to{transform:translateY(3%) scaleY(.98)}}
 .want.ask{padding:2px 14px;font:900 calc(var(--s)*.46)/1.2 var(--en);color:var(--red)}
 #store b{right:0;top:-8px}
+#bin{position:absolute;transform:translate(-50%,-100%);width:calc(var(--s)*.8);min-width:44px;padding:0}#bin svg{width:100%;display:block}#bin.need{outline:4px solid var(--sun);outline-offset:3px;border-radius:10px}
+#bin .tag2{position:absolute;left:50%;bottom:-3px;transform:translate(-50%,100%);background:#4a6580;color:#fff;border-radius:8px;padding:1px 8px;font-size:max(14px,calc(var(--s)*.22));font-weight:700;white-space:nowrap}
+#bin.toss svg{animation:toss .4s}@keyframes toss{40%{transform:rotate(-9deg) scale(1.12)}75%{transform:rotate(7deg)}}
+#purse em.minus{color:#ffd9d6;letter-spacing:5px;white-space:nowrap}
 #pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#pick button{background:#fff;border-radius:14px;padding:4px 8px;min-width:84px;font:700 17px/1.2 var(--en);display:flex;flex-direction:column;align-items:center}#pick svg{width:46px;height:46px}
 .ware .en{font-family:var(--en);font-size:16px}.ware.who:disabled>svg{opacity:1}.ware.who.dark>svg{filter:brightness(0) opacity(.35)}.ware .mail{font:700 15px/1.3 var(--en);background:#fff;border-radius:10px;padding:5px 8px;margin-top:4px;color:var(--ink)}
 #gifts:has(.letter){display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}#gifts .letter{min-width:0}.top .plain{white-space:nowrap;flex:none}@media(max-width:480px){.top h2{font-size:21px}.top .plain{padding:0 14px}}
@@ -534,6 +538,7 @@ const DISH={
   pie:{zh:'派',at:'sweet',say:'pie',price:18,sell:2,art:plate+'<path d="M12 48q0-22 38-22t38 22l-8 24H20Z" fill="#d88a35"/><path d="M12 48q0-22 38-22t38 22q-10 10-19 0-10 10-19 0-10 10-19 0-9 10-19 0Z" fill="#f0b45c"/><path d="M40 36l6 6M54 34l6 6" stroke="#b8683a" stroke-width="4" stroke-linecap="round"/>'},
   'ice cream':{zh:'冰淇淋',at:'sweet',say:'ice cream',price:20,sell:2,art:'<path d="M28 48h44L50 96Z" fill="#dd9440"/><path d="m36 50 20 28M64 50 44 78" stroke="#b8683a" stroke-width="3"/><circle cx="36" cy="40" r="17" fill="#ff9cc6"/><circle cx="64" cy="40" r="17" fill="#9fe0d2"/><circle cx="50" cy="24" r="18" fill="#fff1c9"/><circle cx="50" cy="6" r="6" fill="#e4483f"/>'}};
 const dart=k=>svg(DISH[k].art);
+const BIN=svg('<path d="M18 34h64l-7 74q-1 8-9 8H34q-8 0-9-8Z" fill="#5f7d9c"/><path d="M36 48l4 54M50 48v54M64 48l-4 54" stroke="#3d566f" stroke-width="6" stroke-linecap="round"/><rect x="10" y="20" width="80" height="15" rx="7" fill="#8fa3b8"/><path d="M38 20q0-12 12-12t12 12" fill="none" stroke="#8fa3b8" stroke-width="7"/>','0 0 100 120');
 const STN={hot:{zh:'熱食',c:'#e4483f',x:3.5,y:3.3,icon:'hamburger',art:'<rect x="4" y="34" width="152" height="62" rx="8" fill="#5f7d9c"/><rect x="4" y="34" width="152" height="12" rx="6" fill="#8fa3b8"/><rect x="22" y="54" width="50" height="34" rx="6" fill="#23324a"/><path d="M30 80q4-14 9-4 6-20 12 0 4-8 9 4Z" fill="#ff9d1f"/><circle cx="94" cy="62" r="6" fill="#ffd23f"/><circle cx="116" cy="62" r="6" fill="#ffd23f"/><circle cx="138" cy="62" r="6" fill="#e4483f"/><path d="M96 18h44v18H96ZM88 20h60" fill="#c9d3de" stroke="#8fa3b8" stroke-width="5"/>'},
   drink:{zh:'飲料',c:'#2f7fc1',x:6.3,y:3.3,icon:'juice',art:'<rect x="4" y="44" width="152" height="52" rx="8" fill="#2f9fd0"/><rect x="4" y="44" width="152" height="10" rx="5" fill="#8fd6ee"/><rect x="16" y="4" width="34" height="42" rx="6" fill="#ffb52e"/><rect x="58" y="4" width="34" height="42" rx="6" fill="#fff"/><rect x="100" y="4" width="34" height="42" rx="6" fill="#8a4b24"/><path d="M33 46v14M75 46v14M117 46v14" stroke="#23324a" stroke-width="6"/><path d="M24 64h18l-3 20H27ZM66 64h18l-3 20H69ZM108 64h18l-3 20h-12Z" fill="#eaf8ff"/>'},
   sweet:{zh:'點心',c:'#ef5d9b',x:9.1,y:3.3,icon:'cake',art:'<rect x="4" y="60" width="152" height="36" rx="8" fill="#ef8fb8"/><rect x="10" y="16" width="140" height="48" rx="8" fill="#eaf8ff" stroke="#c05a86" stroke-width="5"/><path d="M12 40h136" stroke="#c05a86" stroke-width="4"/><g fill="#ff9cc6"><circle cx="34" cy="32" r="7"/><circle cx="58" cy="32" r="7"/><circle cx="82" cy="32" r="7"/></g><g fill="#dd9440"><circle cx="42" cy="54" r="7"/><circle cx="70" cy="54" r="7"/><circle cx="98" cy="54" r="7"/><circle cx="124" cy="54" r="7"/></g>'}};
@@ -592,10 +597,11 @@ function clip(k,rate){
     voEl.dataset.say=k;voEl.src=voUrl[k];voEl.defaultPlaybackRate=voEl.playbackRate=rate;voEl.onended=()=>fin(true);voEl.onerror=()=>fin(false);voEl.play().catch(()=>fin(false));
   });
 }
+const CALM=.9; // 所有英文都再慢一成
 async function speak(text,slow=0){
   const id=++talking,l=db.spk==='device'?null:clipsOf(text);quiet();
   if(l){$('say').classList.add('talk');let ok=true;
-    for(const k of l){ok=await clip(k,Math.min(1.25,Math.max(.72,(db.rate-slow)/.8)));if(id!==talking)return false;if(!ok)break}
+    for(const k of l){ok=await clip(k,Math.min(1.25,Math.max(.6,(db.rate-slow)/.8*CALM)));if(id!==talking)return false;if(!ok)break}
     $('say').classList.remove('talk');if(ok){if(mute)mute=false;return true}}
   return speakDevice(text,slow);
 }
@@ -612,7 +618,7 @@ function speakDevice(text,slow=0){
     let started=false,over=false;
     const fin=ok=>{if(over)return;over=true;clearTimeout(t1);clearTimeout(t2);if(id===talking)$('say').classList.remove('talk');done(ok)};
     const v=pick(),u=keep=new SpeechSynthesisUtterance(text);
-    u.lang='en-US';if(v)u.voice=v;u.rate=Math.max(.5,db.rate-slow);u.pitch=1.05;
+    u.lang='en-US';if(v)u.voice=v;u.rate=Math.max(.45,(db.rate-slow)*CALM);u.pitch=1.05;
     u.onstart=()=>{started=true;if(mute){mute=false;refreshMute()}if(id===talking)$('say').classList.add('talk')};
     u.onend=()=>fin(started);
     u.onerror=e=>{
@@ -884,7 +890,7 @@ function earn(c){db.coins+=c;save();purse();$('purse').insertAdjacentHTML('befor
 /* 餐廳地圖：位置以「一個小人物的寬度」為單位，16 × 11 格；鏡頭跟著店長 */
 let M=null;
 const mapEl=$('map'),WW=16,WH=11,KEEPER='rabbit';
-const TABLES=[[2.4,7.7],[5.7,7.7],[9,7.7]],HOME=[4.1,5.6],TILL=[7.4,5.9],REST=[10.4,4.6],FRIDGE_AT=[1.1,3.3],DOOR=[-.8,9.7];
+const TABLES=[[2.4,7.7],[5.7,7.7],[9,7.7]],HOME=[4.1,5.6],TILL=[7.4,5.9],REST=[9.7,5.2],BIN_AT=[10.66,3.3],FRIDGE_AT=[1.1,3.3],DOOR=[-.8,9.7];
 const WALLS=TABLES.map(([x,y])=>[x-1,y-.75,x+1,y+.1]); // 走不過去：桌子
 const seat=t=>[TABLES[t][0],TABLES[t][1]-.42],serveAt=t=>[TABLES[t][0]+1.4,TABLES[t][1]+.02],enterAt=t=>[TABLES[t][0]-1.3,TABLES[t][1]+.3];
 const PLACE={star:[.8,1.5],kite:[2.1,1.5],balloon:[4.9,1.5],rainbow:[7.7,1.5],bell:[10.4,1.5],lamp:[11.4,1.5],lights:[13.6,1.5],flower:[.6,6.2],wheel:[11.7,5],rack:[1.6,10.9],pot:[10.6,6.9],rug:[5.7,10.2]};
@@ -950,11 +956,13 @@ function drawOrder(){
   const c=M.cust,o=$('order'),w=waiting(),st=w?state(c):[];o.hidden=!w;
   if(w)o.innerHTML='<span>客人點</span>'+c.want.map((x,i)=>`<i class="${st[i]}">${dart(x.k)}</i>`).join('');
   for(const u in STN)at(u,w&&(M.hint&&!M.helper&&c.want.some((x,i)=>!st[i]&&DISH[x.k].at===u)||!M.till&&M.job[u]?.ok&&c.want.some(x=>!x.ok&&x.k===M.job[u].k)));
+  const bad=w&&wrongs().length>0,nb=$('nav').querySelector('[data-go=bin]');at('bin',bad);if(nb)nb.hidden=!bad;
   at('guest',c?.st==='order'&&!M.till||w&&st.includes('has')&&!st.includes('')&&!st.includes('cook'));
 }
 function drawNav(){
   $('nav').innerHTML='';const b=(k,art,zh,fn)=>{const e=document.createElement('button');e.dataset.go=k;e.innerHTML=art+`<span>${zh}</span>`;e.onclick=fn;$('nav').append(e)};
   for(const u in STN)b(u,dart(STN[u].icon),STN[u].zh,()=>useStation(u));
+  b('bin',BIN,'丟掉',discard);$('nav').lastChild.hidden=true;
   b('guest',pet('cat'),M.selling?'客人':'餐桌',()=>M.cust?tapGuest():(sPop(),walk(M.me,...serveAt(1))));
 }
 function buyBtn(){
@@ -978,6 +986,7 @@ function buildMap(selling){
   TABLES.forEach(([x,y])=>{const d=document.createElement('div');d.className='tbl';d.style.cssText=`left:calc(var(--s)*${x});top:calc(var(--s)*${y});z-index:${zOf(y)}`;
     d.innerHTML=svg('<path d="M30 40v46M170 40v46" stroke="#6b351b" stroke-width="12"/><rect x="4" y="14" width="192" height="34" rx="14" fill="#b8683a"/><rect x="4" y="10" width="192" height="28" rx="14" fill="#d58a55"/>'+(S.fac.includes('cloth')?'<path d="M22 10h156l8 44q-9 12-19 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-9 12-25 0Z" fill="#fff"/><path d="M20 26h160l3 12H17Z" fill="#ef5d9b"/>':''),'0 0 200 90')+'<div class="on"></div>';world.append(d);M.tbl.push(d)});
   const st=document.createElement('button');st.id='store';st.style.cssText=`left:calc(var(--s)*${FRIDGE_AT[0]});top:calc(var(--s)*${FRIDGE_AT[1]});width:calc(var(--s)*1.15);z-index:${zOf(FRIDGE_AT[1])}`;st.innerHTML=FRIDGE+'<b></b>';st.setAttribute('aria-label','冰箱');st.onclick=async()=>{sPop();if(await walk(M.me,FRIDGE_AT[0],FRIDGE_AT[1]+.7)&&M)barTip(`冰箱裡有 ${store().stock} 份食材`)};world.append(st);
+  const bin=document.createElement('button');bin.id='bin';bin.style.cssText=`left:calc(var(--s)*${BIN_AT[0]});top:calc(var(--s)*${BIN_AT[1]});z-index:${zOf(BIN_AT[1])}`;bin.innerHTML=BIN+'<span class="tag2">垃圾桶</span>';bin.setAttribute('aria-label','垃圾桶');bin.onclick=discard;world.append(bin);M.stn.bin=bin;
   for(const k of[...new Set([...db.decos,...S.items])])prop(k);
   M.me=actor(KEEPER,HOME,'me');
   if(S.staff.includes('cashier'))M.till=actor('frog',TILL,'staff','服務生');
@@ -1011,6 +1020,20 @@ addEventListener('keydown',e=>{if(!M||!$('mall').hidden||!$('book').hidden||!$('
 /* 廚房：選菜、煮、拿起來 */
 const spill=ks=>{store().stock+=ks.length;save()}; // 沒送出去的菜退回食材
 const putBack=()=>{for(const a of[M.me,M.till])if(a){spill(a.items);a.items=[]}for(const u in M.job)if(M.job[u]){spill([M.job[u].k]);M.job[u]=null}};
+/* 垃圾桶：丟掉手上客人沒點的菜，一份扣 1 枚金幣（沒有金幣就不扣） */
+const wrongs=()=>{const need=waiting()?M.cust.want.filter(w=>!w.ok).map(w=>w.k):[];return M.me.items.filter(k=>{const i=need.indexOf(k);if(i<0)return true;need.splice(i,1);return false})};
+async function discard(){
+  const m=M;sPop();closePick();if(!await walk(m.me,BIN_AT[0],BIN_AT[1]+.8)||M!==m)return;
+  const bad=wrongs();if(!bad.length){barTip(m.me.items.length?'這是客人點的菜，不用丟':'手上沒有要丟的菜');return}
+  const S=store(),pay=Math.max(0,Math.min(bad.length,db.coins-pending));db.coins-=pay;for(const k of bad)m.me.items.splice(m.me.items.indexOf(k),1);
+  // 剩下的食材不夠做完客人點的菜、又買不起時，把食材退回冰箱，才不會卡住
+  const lack=waiting()?state(m.cust).filter(x=>!x).length:1,back=db.coins<LOAD_COST&&S.stock<lack;if(back)spill(bad);
+  save();purse();buyState();if(pay)$('purse').insertAdjacentHTML('beforeend',`<em class="minus">−${pay}</em>`);
+  const b=m.stn.bin;b.classList.remove('toss');b.offsetWidth;b.classList.add('toss');tone([[330,0,.1],[196,.09,.2]],'triangle');
+  drawCarry(m.me);refresh();if(waiting()){m.hint=true;drawOrder()}
+  barTip((pay?`丟掉了，扣 ${pay} 枚金幣`:'丟掉了，這次不扣金幣')+(back?'，食材退回冰箱':waiting()?'。再看看客人點什麼':''));
+}
+const FULL=()=>wrongs().length?'手滿了，先把做錯的丟進垃圾桶':'手滿了，先端給客人';
 const closePick=()=>$('pick')?.remove();
 async function useStation(u){
   const m=M,me=M.me,D=STN[u];sPop();closePick();if(!await walk(me,D.x,D.y+.85)||M!==m)return;
@@ -1033,8 +1056,8 @@ function cook(u,k,who){
   return true;
 }
 function take(u,a){
-  const j=M.job[u];if(!j?.ok)return false;if(a.items.length>1)spill([a.items.shift()]);M.job[u]=null;a.items.push(j.k);drawCarry(a);refresh();
-  if(a===M.me){sPop();if(!waiting())barTip('拿好了');else{const st=state(M.cust);barTip(!M.cust.want.some(w=>!w.ok&&w.k===j.k)?'客人沒有點這個喔':st.includes('')?'拿到了，還差一樣':st.includes('cook')?'另一樣還在煮':'做好了！端給客人')}}
+  const j=M.job[u];if(!j?.ok)return false;if(a.items.length>1){if(a===M.me){sHmm();barTip(FULL());drawOrder();return false}spill([a.items.shift()])}M.job[u]=null;a.items.push(j.k);drawCarry(a);refresh();
+  if(a===M.me){sPop();if(!waiting())barTip('拿好了');else{const st=state(M.cust);barTip(!M.cust.want.some(w=>!w.ok&&w.k===j.k)?'客人沒有點這個，拿去垃圾桶丟掉吧':st.includes('')?'拿到了，還差一樣':st.includes('cook')?'另一樣還在煮':'做好了！端給客人')}}
   return true;
 }
 /* 客人：一次只來一位。坐下 → 點餐 → 上菜 → 吃 → 付錢 */
