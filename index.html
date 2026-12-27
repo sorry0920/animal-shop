@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>小動物百貨</title>
+<title>小兔餐廳</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 30C20 12 6 40 16 66c8 22 22 28 34 20 12 8 26 2 34-20C94 40 80 12 50 30Z' fill='%23e5383b'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -240,7 +240,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 #bar{background:linear-gradient(var(--wood-l) 0 8px,var(--wood) 8px);padding:16px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;z-index:1}
 #barTip{margin:0;color:#fff;font-weight:700;font-size:clamp(17px,2.8dvh,22px);flex:1 1 150px;min-width:0;text-align:center;line-height:1.35}
 @media(orientation:portrait){#barTip{flex-basis:100%}#nav{flex-basis:100%}}
-@media(max-height:430px){#shopview #bar{padding:12px 10px 8px;gap:6px 10px}#shopview:not(:has(.open)) #barTip,#order:not([hidden])~#barTip{display:none}#bar .plain{min-height:46px;padding:0 14px;font-size:16px}#bar .big{min-height:48px;padding:0 18px;font-size:19px}#nav button{width:48px}}
+@media(max-height:430px){#shopview #bar{padding:12px 10px 8px;gap:6px 10px}#shopview:not(:has(.open)) #barTip{display:none}#shopview #barTip{font-size:15px;line-height:1.25}#bar .plain{min-height:46px;padding:0 14px;font-size:16px}#bar .big{min-height:48px;padding:0 18px;font-size:19px}#nav button{width:48px}}
 #bar .plain{background:#fff;min-height:50px}#bar .plain:disabled{background:#e8d3bf;color:#5d4030;cursor:default}#bar .plain svg{width:20px;height:20px;vertical-align:-4px}#bar .big{min-height:54px;font-size:clamp(20px,3.6dvh,28px);padding:0 30px}
 #plate{padding:0 14px;white-space:nowrap}
 .bob{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%}
@@ -271,6 +271,36 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 #gifts button svg{overflow:hidden}
 #learnMsg{font-family:var(--en)}
 @media(max-height:740px) and (orientation:portrait),(max-height:430px){#street h1,#streetTip{display:none}.shop .pic{height:clamp(62px,12.5dvh,100px)}}
+/* 分級單字 */
+#shops.topics{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}.topics .shop{padding:0 6px 10px}.topics .shop::before{height:12px;margin-bottom:6px}
+.topics .shop em{font-style:normal;font-size:44px;line-height:1.25}.topics .shop strong{font-size:18px}.topics .shop i{align-self:stretch;height:8px;margin:6px 8px 0;border-radius:4px;background:#dbe2ea;overflow:hidden}.topics .shop i::after{content:"";display:block;height:100%;width:var(--p);background:var(--go)}
+#street.long{justify-content:flex-start;padding-bottom:24px}#street.long h1{flex:none}#street.long>*{flex:none}
+.fruit b.lg{font-size:14px;line-height:15px;white-space:normal;display:grid;place-items:center;text-align:center}
+.tiles{flex-wrap:wrap}.lots .slots span{min-width:28px;padding:0 6px;font-size:clamp(20px,4.6dvh,32px)}.lots .tiles button{font-size:clamp(20px,4.6dvh,32px)}
+#stats .weak{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}#stats .weak span{background:#ffe99a;color:#5d4500;border-radius:8px;padding:2px 9px;font-size:16px}
+/* 餐廳 */
+#mall .card,#book .card{max-width:820px}
+.garden{position:absolute;pointer-events:none;border-radius:calc(var(--s)*.5);background:radial-gradient(ellipse 28% 13% at 62% 62%,#6cc5ea 0 96%,#4aa7d0 97% 100%,transparent 0),radial-gradient(circle at 14% 80%,#ffd23f 0 calc(var(--s)*.1),transparent 0),radial-gradient(circle at 30% 90%,#ef5d9b 0 calc(var(--s)*.1),transparent 0),radial-gradient(circle at 82% 34%,#fff 0 calc(var(--s)*.1),transparent 0),radial-gradient(circle at 20% 30%,#ef5d9b 0 calc(var(--s)*.1),transparent 0),#8ed08c}
+.garden.shut{background:repeating-linear-gradient(45deg,#d9c3a0 0 14px,#cfb68f 14px 28px)}.garden.shut::after{content:"庭園還沒開放";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:6px 14px;font-weight:700;font-size:16px;white-space:nowrap}
+.stn{position:absolute;transform:translate(-50%,-100%);width:calc(var(--s)*2.5);height:calc(var(--s)*1.56);padding:0}.stn>svg{position:absolute;inset:0;width:100%;height:100%}
+.stn .out{position:absolute;left:50%;bottom:52%;transform:translateX(-50%);width:calc(var(--s)*.95);height:calc(var(--s)*.95)}.stn .out svg{width:100%;height:100%}.stn .out.ing svg{opacity:.45}
+.stn .ready{position:absolute;inset:-4px;border-radius:14px;outline:4px solid var(--sun)}
+.stn .time{position:absolute;left:12%;right:12%;bottom:-6px;height:12px;border-radius:6px;background:#fff;overflow:hidden;box-shadow:0 0 0 2px var(--ink)}.stn .time::after{content:"";display:block;height:100%;background:var(--go);animation:time var(--t) linear both}@keyframes time{from{width:0}to{width:100%}}
+.stn.need::before{content:"";position:absolute;inset:-6px;border-radius:14px;outline:4px solid var(--sun)}
+.stn .tag2{position:absolute;left:50%;bottom:-3px;transform:translate(-50%,100%);background:var(--c);color:#fff;border-radius:8px;padding:1px 10px;font-size:max(14px,calc(var(--s)*.24));font-weight:700;white-space:nowrap}
+.tbl{position:absolute;transform:translate(-50%,-100%);width:calc(var(--s)*1.9);height:calc(var(--s)*.86);pointer-events:none}.tbl svg{width:100%;height:100%;overflow:visible;display:block}
+.tbl .on{position:absolute;left:50%;bottom:62%;transform:translateX(-50%);display:flex}.tbl .on svg{width:calc(var(--s)*.62);height:calc(var(--s)*.62)}
+.coin.at{top:auto;margin:0;transform:translate(-50%,-50%);animation:none}
+.actor.sit::before{display:none}.actor.eat .body{animation:eat .5s infinite alternate}@keyframes eat{to{transform:translateY(3%) scaleY(.98)}}
+.want.ask{padding:2px 14px;font:900 calc(var(--s)*.46)/1.2 var(--en);color:var(--red)}
+#store b{right:0;top:-8px}
+#pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#pick button{background:#fff;border-radius:14px;padding:4px 8px;min-width:84px;font:700 17px/1.2 var(--en);display:flex;flex-direction:column;align-items:center}#pick svg{width:46px;height:46px}
+.ware .en{font-family:var(--en);font-size:16px}.ware.who:disabled>svg{opacity:1}.ware.who.dark>svg{filter:brightness(0) opacity(.35)}.ware .mail{font:700 15px/1.3 var(--en);background:#fff;border-radius:10px;padding:5px 8px;margin-top:4px;color:var(--ink)}
+#gifts:has(.letter){display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}#gifts .letter{min-width:0}.top .plain{white-space:nowrap;flex:none}@media(max-width:480px){.top h2{font-size:21px}.top .plain{padding:0 14px}}
+.letter{background:#fff7df;border:3px dashed #e0a100;border-radius:16px;padding:10px 18px;font-size:17px;font-weight:700}.letter b{display:block;font:700 21px/1.3 var(--en)}
+#gifts .letter svg{width:60px;height:60px;display:block;margin:0 auto}
+@media(max-width:480px){#plate span{display:none}#bar .plain{padding:0 14px}}
+@media(max-height:430px){#pick button{flex-direction:row;gap:6px;min-width:0;min-height:46px;font-size:15px}#pick svg{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -295,7 +325,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
   </main>
   <section id="counter" aria-label="櫃台"><div id="shelf"></div></section>
   <section id="shopview" hidden><div id="map"></div><div id="bar"><div id="nav"></div><button id="order" hidden></button><p id="barTip"></p><div id="acts2" class="acts"></div></div></section>
-  <section id="street" class="sheet"><h1>小動物百貨</h1><p id="streetTip">練英文，賺金幣</p><div id="shops"></div><div id="go2"><button id="review" class="big">綜合複習</button><button id="goStore" class="big"></button></div></section>
+  <section id="street" class="sheet"><h1 id="stH"></h1><p id="streetTip"></p><div id="shops"></div><div id="go2"><button id="review" class="big"></button><button id="goStore" class="big"></button></div></section>
   <section id="talk" class="sheet" hidden><div class="card">
     <p id="talkMsg"></p><div id="sent" lang="en"></div><div id="acts" class="acts"></div>
   </div></section>
@@ -304,8 +334,11 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
     <div id="endBtns" hidden><button id="openShop" class="big">開店做生意</button><button id="rest" class="plain">繼續學習</button></div>
   </div></section>
   <section id="mall" class="sheet dim" hidden role="dialog" aria-modal="true" aria-labelledby="mallH"><div class="card">
-    <div class="top"><h2 id="mallH"></h2><span id="mallCoins"></span><button id="closeMall" class="plain">回到店裡</button></div>
-    <p id="mallMsg"></p><h3>雇用店員</h3><div id="wStaff" class="wares"></div><h3>裝飾店面</h3><div id="wDeco" class="wares"></div>
+    <div class="top"><h2 id="mallH"></h2><span id="mallCoins"></span><button id="closeMall" class="plain">回到餐廳</button></div>
+    <p id="mallMsg"></p><h3>學新菜</h3><div id="wDish" class="wares"></div><h3>添購設備</h3><div id="wFac" class="wares"></div><h3>雇用店員</h3><div id="wStaff" class="wares"></div><h3>裝飾餐廳</h3><div id="wDeco" class="wares"></div>
+  </div></section>
+  <section id="book" class="sheet dim" hidden role="dialog" aria-modal="true" aria-labelledby="bookH"><div class="card">
+    <div class="top"><h2 id="bookH">客人圖鑑</h2><button id="closeBook" class="plain">回到餐廳</button></div><p id="bookMsg"></p><div id="wBook" class="wares"></div>
   </div></section>
   <section id="parent" class="sheet dim" hidden role="dialog" aria-modal="true" aria-labelledby="parH"><div class="card">
     <div class="top"><h2 id="parH">家長頁</h2><button id="closePar" class="plain">回到遊戲</button></div>
@@ -314,11 +347,12 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
     <div class="row"><label for="rate">速度</label><input id="rate" type="range" min="0.6" max="1" step="0.05"><span id="rateV"></span></div>
     <p id="voiceNote" class="fine"></p>
     <div id="stats"></div>
-    <p class="fine" style="margin-top:14px">單字與句型依康軒 Wonder World 1 第 1–4 課整理，圖畫與遊戲為自行製作，並非康軒官方產品。紀錄只存在這個瀏覽器，錄音不會儲存或上傳。英文語音以開源模型 Kokoro-82M（Apache-2.0）產生。</p>
+    <p class="fine" style="margin-top:14px">課本單字與句型依康軒 Wonder World 1 第 1–4 課整理；分級單字為國教院 108 課綱「基本 1,200 字」，課綱沒有分年級，低中高年級是依主題和難易自行分配。圖畫與遊戲為自行製作，並非康軒官方產品。紀錄只存在這個瀏覽器，錄音不會儲存或上傳。英文語音以開源模型 Kokoro-82M（Apache-2.0）產生。</p>
     <button id="reset" class="plain">清除所有紀錄</button>
   </div></section>
   <div id="live" class="sr" aria-live="polite"></div>
 </div>
+<script src="words.js"></script>
 <script src="voice.js"></script>
 <script>
 'use strict';
@@ -338,6 +372,9 @@ const PETS={
   dog:{c:'#e3bd85',in:'#9a6638',wear:'#1d7f5f',ears:'fold'},
   mouse:{c:'#b7b3c9',in:'#f7b3bd',wear:'#ef7d2b',ears:'round'},
   panda:{c:'#fff',in:'#2d3340',wear:'#e8b400',ears:'round'},
+  monkey:{c:'#9a6238',in:'#f3cfa6',wear:'#ef5d9b',ears:'round'},
+  tiger:{c:'#f39a2e',in:'#fff',wear:'#6a4fb0',ears:'round'},
+  lion:{c:'#f0b64a',in:'#ffe3a8',wear:'#2f7fc1',ears:'round'},
   koala:{c:'#9aa9b8',in:'#dfe7ee',wear:'#ef5d9b',ears:'round'}
 };
 function pet(k){
@@ -350,6 +387,7 @@ function pet(k){
     eyes:`<circle cx="62" cy="42" r="26" fill="${p.c}"/><circle cx="138" cy="42" r="26" fill="${p.c}"/><circle cx="62" cy="41" r="17" fill="#fff"/><circle cx="138" cy="41" r="17" fill="#fff"/>`}[p.ears];
   const ey=k==='frog'?42:88, ex=k==='frog'?[62,138]:[72,128];
   const patch=k==='panda'?'<ellipse cx="70" cy="90" rx="17" ry="21" transform="rotate(20 70 90)" fill="#2d3340"/><ellipse cx="130" cy="90" rx="17" ry="21" transform="rotate(-20 130 90)" fill="#2d3340"/>':'';
+  const mane=k==='lion'?`<g fill="#a85a24">${Array.from({length:14},(_,i)=>`<circle cx="${100+86*Math.cos(i*.449)}" cy="${94+76*Math.sin(i*.449)}" r="21"/>`).join('')}</g>`:'',marks=k==='tiger'?`<g stroke="${ink}" stroke-width="8" stroke-linecap="round"><path d="M100 36v20M80 40l4 14M120 40l-4 14M30 84l18 4M30 104l16 0M170 84l-18 4M170 104l-16 0"/></g>`:k==='monkey'?`<path d="M100 66q-14-14-32 0-14 16 0 40h64q14-24 0-40-18-14-32 0Z" fill="${p.in}"/>`:'';
   const eyeC=k==='panda'?'#fff':ink;
   const muzzle=k==='frog'?'':k==='pig'?`<ellipse cx="100" cy="112" rx="24" ry="17" fill="${p.in}"/><ellipse cx="92" cy="112" rx="4" ry="6" fill="#8d3b4b"/><ellipse cx="108" cy="112" rx="4" ry="6" fill="#8d3b4b"/>`
     :`<ellipse cx="100" cy="118" rx="30" ry="23" fill="${k==='panda'||k==='rabbit'?'#fff':p.in}"/><path d="M90 104h20q0 11-10 13-10-2-10-13Z" fill="${ink}"/>`;
@@ -358,7 +396,7 @@ function pet(k){
   return `<svg viewBox="0 0 200 240" aria-hidden="true"><g class="bob">
   <path d="M38 240q-4-82 62-82t62 82Z" fill="${p.wear}"/><path d="M76 240q-2-46 24-46t24 46Z" fill="#fff" opacity=".28"/>
   <ellipse cx="42" cy="206" rx="15" ry="26" transform="rotate(20 42 206)" fill="${dark}"/><ellipse cx="158" cy="206" rx="15" ry="26" transform="rotate(-20 158 206)" fill="${dark}"/>
-  ${ears}<ellipse cx="100" cy="96" rx="74" ry="66" fill="${p.c}"/>${patch}
+  ${mane}${ears}<ellipse cx="100" cy="96" rx="74" ry="66" fill="${p.c}"/>${patch}${marks}
   <ellipse cx="46" cy="116" rx="12" ry="8" fill="#ff8f8f" opacity=".55"/><ellipse cx="154" cy="116" rx="12" ry="8" fill="#ff8f8f" opacity=".55"/>
   ${muzzle}${whisk}<g class="eyes">${ex.map(x=>`<circle cx="${x}" cy="${ey}" r="8.5" fill="${eyeC}"/><circle cx="${x+3}" cy="${ey-3}" r="3" fill="${k==='panda'?ink:'#fff'}"/>`).join('')}</g>
   <path class="m-calm" d="M84 ${my}q16 13 32 0" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>
@@ -399,21 +437,11 @@ const TOY={
   robot:'<path d="M50 16V6" stroke="#23324a" stroke-width="4"/><circle cx="50" cy="6" r="5" fill="#e4483f"/><rect x="26" y="15" width="48" height="33" rx="8" fill="#8fa3b8"/><circle cx="40" cy="30" r="6" fill="#ffd23f"/><circle cx="60" cy="30" r="6" fill="#ffd23f"/><path d="M39 41h22" stroke="#23324a" stroke-width="4"/><rect x="22" y="51" width="56" height="32" rx="6" fill="#5f7d9c"/><rect x="36" y="58" width="28" height="15" rx="3" fill="#7fe0c3"/><path d="M18 55v20M82 55v20" stroke="#8fa3b8" stroke-width="9" stroke-linecap="round"/><path d="M36 84v12M64 84v12" stroke="#23324a" stroke-width="10"/>',
   'yo-yo':'<path d="M50 34V9q0-6 7-6" stroke="#23324a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="50" cy="60" r="35" fill="#6a4fb0"/><circle cx="50" cy="60" r="23" fill="#ffd23f"/><path d="m50 44 5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1Z" fill="#e4483f"/>'};
 const COIN=svg('<circle cx="50" cy="50" r="44" fill="#e0a100"/><circle cx="50" cy="47" r="42" fill="#ffd23f"/><circle cx="50" cy="47" r="31" fill="none" stroke="#e0a100" stroke-width="5"/><path d="m50 27 6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2Z" fill="#e0a100"/>');
-const BOX=svg('<path d="M8 30h84v62H8Z" fill="#d9a565"/><path d="M8 30 18 12h64l10 18Z" fill="#c08a4a"/><path d="M42 12h16v34H42Z" fill="#f4e2c0"/>'),PILE=svg('<g fill="#d9a565" stroke="#8f4a27" stroke-width="4"><path d="M4 54h44v40H4ZM52 54h44v40H52ZM28 12h44v40H28Z"/></g><path d="M20 54h12v14H20ZM68 54h12v14H68ZM44 12h12v14H44Z" fill="#f4e2c0"/>');
 const inner=a=>a.replace(/^<svg[^>]*>|<\/svg>$/g,'');
 // 近的東西在手邊，遠的東西在山丘上
 const nearFar=(n,f)=>`<svg viewBox="0 0 230 120" aria-hidden="true"><rect width="230" height="120" rx="14" fill="#bfe9f5"/><path d="M0 84Q90 66 230 56V120H0Z" fill="#8ed08c"/><path d="M0 106q100-14 230-6v20H0Z" fill="#5cb068"/><g transform="translate(182 26) scale(.36)">${inner(f)}</g><g transform="translate(52 34) scale(.8)">${inner(n)}</g><svg x="0" y="42" width="60" height="72" viewBox="0 0 200 240">${inner(pet('rabbit'))}</svg></svg>`;
 
-// 心情小站送出的東西，角落的表情說明是給誰的
-const CARE=Object.fromEntries(Object.entries({
-  hungry:'<path d="M6 52q0-32 38-32t38 32v26q0 6-6 6H12q-6 0-6-6Z" fill="#d58a35"/><path d="M14 54q0-25 30-25t30 25v22H14Z" fill="#ffe2ad"/>',
-  thirsty:'<path d="M46 26 56 4h14" stroke="#e4483f" stroke-width="6" fill="none"/><path d="M14 24h60l-8 66H22Z" fill="#e8f8ff" stroke="#23324a" stroke-width="4"/><path d="M19 42h50l-6 44H25Z" fill="#ff9d1f"/>',
-  sad:'<circle cx="24" cy="22" r="13" fill="#a8693f"/><circle cx="62" cy="22" r="13" fill="#a8693f"/><ellipse cx="43" cy="76" rx="28" ry="20" fill="#a8693f"/><circle cx="43" cy="38" r="28" fill="#c58a5c"/><ellipse cx="43" cy="47" rx="11" ry="8" fill="#ffe6cc"/><circle cx="33" cy="34" r="4" fill="#23324a"/><circle cx="53" cy="34" r="4" fill="#23324a"/><path d="M39 44h8l-4 5Z" fill="#23324a"/>',
-  angry:'<path d="M20 46h46L43 96Z" fill="#d58a35"/><path d="M14 48q-4-14 10-17 3-23 21-23t20 23q13 3 9 17Z" fill="#9fe0d2"/><circle cx="43" cy="9" r="7" fill="#e4483f"/>',
-  happy:'<path d="m44 4 12 27 29 3-22 20 6 29-25-15-25 15 6-29L3 34l29-3Z" fill="#ff9cc6" stroke="#fff" stroke-width="4"/>'
-}).map(([k,a])=>[k,svg(a+`<g transform="translate(56 54) scale(.46)">${inner(face(k))}</g>`)]));
-let inBiz=false;
-const artOf=k=>inBiz&&CARE[k]||WORDS[k].art;
+const artOf=k=>WORDS[k].art;
 
 /* ---------- 課程內容：康軒 Wonder World 1 第 1–4 課 ---------- */
 const w=(zh,parts,art,a='')=>({zh,parts:parts.split('|'),art,a});
@@ -441,6 +469,40 @@ const UNITS={
 };
 const WORDS={};for(const[u,U]of Object.entries(UNITS))for(const[k,v]of Object.entries(U.words))WORDS[k]={...v,u};
 const keysOf=u=>Object.keys(UNITS[u].words);
+/* ---------- 分級單字：低、中、高年級 ---------- */
+const GRADES={1:{zh:'低年級',c:'#2f7fc1'},2:{zh:'中年級',c:'#1d9b6c'},3:{zh:'高年級',c:'#e4483f'}};
+// 沒有自己畫的圖時，用「圖案＋中文」的卡片
+function card(zh,e){
+  const L=zh.split('；').flatMap(x=>x.length>6?x.match(/.{1,6}/g):[x]).slice(0,4),n=Math.max(...L.map(x=>x.length)),z=Math.min(e?22:32,92/n,(e?38:88)/L.length),y0=e?79-(L.length-1)*z*.55:50-(L.length-1)*z*.58;
+  return svg(`<rect x="1" y="1" width="98" height="98" rx="14" fill="#fff"/>${e?`<text x="50" y="${L.length>1?46:52}" font-size="${L.length>1?42:48}" text-anchor="middle">${e}</text>`:''}`+L.map((x,i)=>`<text x="50" y="${y0+i*z*1.12}" font-size="${z}" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#23324a" font-family="Microsoft JhengHei UI,PingFang TC,Noto Sans TC,sans-serif">${x}</text>`).join(''));
+}
+// 把單字切成好拼的小塊：短的分成開頭和結尾，長的依音節
+const CUT=Object.fromEntries('class|mate class|room every every|one every|thing any|one any|thing some|one some|thing some|times some|where no|thing no|body home|work house|wife busi|ness busi|ness|man sales|man fish|er|man mail|man shop|keep|er grand|fa|ther grand|mo|ther birth|day base|ball basket|ball note|book book|store black|board work|book play|ground water|melon straw|berry butter|fly pop|corn chop|sticks up|load down|load lone|ly love|ly use|ful care|ful help|ful home may|be some eve|ning ano|ther mo|ther fa|ther bro|ther sis|ter wea|ther news|paper side|walk rest|room bath|room bed|room week|end sun|day birth|day to|day to|night to|mor|row fri|end friend|ly tee|na|ger sur|prise sur|prised con|ve|ni|ent com|fort|able eight|een eigh|ty neigh|bor'.split(' ').map(x=>[x.replaceAll('|',''),x.split('|')]));
+function chunks(k){
+  if(CUT[k]?.length>1)return CUT[k];
+  if(/[ -]/.test(k))return k.split(/([ -])/).filter(Boolean);
+  const a=k.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy]+$|(?!th|sh|ch|ph|gh)[^aeiouy](?=[^aeiouy]))?/gi)||[k];
+  if(a.length>1&&/^[^aeiouyl]+e$|^[^aeiouy]?[aeiou]?[^aeiouyl]e$/i.test(a.at(-1))&&a.at(-1).length<4)a.splice(-2,2,a.at(-2)+a.at(-1));
+  const rest=k.slice(a.join('').length);if(rest)a[a.length-1]+=rest;
+  if(a.length>1)return a;const m=k.match(/^([^aeiouy]+|[aeiouy])(.+)$/i);return m?[m[1],m[2]]:[k];
+}
+const TOPICS=[],TOP={};
+for(const line of (window.WORD_LIST||'').split('\n')){
+  const[g,zh,e,l]=line.split('|');if(!l)continue;const t={g:+g,zh,e,id:TOPICS.length,keys:[]};
+  for(const x of l.split(';')){const[k,z,p]=x.split('=');t.keys.push(k);TOP[k]=t;WORDS[k]??={zh:z,parts:chunks(k),art:card(z,p),a:'',u:null}}
+  TOPICS.push(t);
+}
+const gradeKeys=g=>TOPICS.filter(t=>t.g===g).flatMap(t=>t.keys);
+// 聽起來一樣的字、意思重疊的字，不會同時出現在選項裡
+const SAME=['meat meet','sea see','son sun','two too to','right write','by buy good-bye','hour our','week weak','where wear','hear here','eye I','no know','new now','one won','for four','there their they','whether weather','road ride','pair pear','piece peace','be bee','dear deer','sale sell','sock socks','hi high','aunt ant','some sum','its it','cent sent','no not','which witch','May may','then than','Mrs. Miss Ms.','miss Miss'].map(x=>x.split(' '));
+const bits=k=>WORDS[k].zh.replace(/（.*?）/g,'').split('；');
+const clash=(a,b)=>a.toLowerCase()===b.toLowerCase()||SAME.some(l=>l.includes(a)&&l.includes(b))||bits(a).some(x=>bits(b).some(y=>x===y||x.length>1&&y.length>1&&(x.includes(y)||y.includes(x))));
+let byTopic=false;
+const sibs=k=>byTopic||!WORDS[k].u?TOP[k].keys:keysOf(WORDS[k].u);
+const LESSON=Object.keys(UNITS).flatMap(keysOf);
+// 分級語音較大，用到那個年級時才載入
+const vf={};
+const voiceFile=g=>vf[g]??=new Promise(res=>{const e=document.createElement('script');e.src=`voice-${g}.js`;e.onload=()=>res(true);e.onerror=()=>{delete vf[g];e.remove();res(false)};document.head.append(e)});
 const colored=k=>WORDS[k].parts.map((p,i)=>`<span class="p${i%2}">${p}</span>`).join('');
 const full=k=>WORDS[k].a+k;
 
@@ -450,32 +512,68 @@ const fresh=()=>({words:{},says:{},played:{},games:0,decos:[],coins:0,shops:{},v
 let db=fresh();
 try{const s=JSON.parse(localStorage.getItem(SAVE));if(s&&typeof s==='object')db={...fresh(),...s}}catch{}
 const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(db))}catch{}};
-// 店面：貨架每格最多 3 份，其餘放倉庫；新店送一批開幕貨
-const LOAD=12,LOAD_COST=10,FULL=3;
-// 舊版四家店合成一間：貨、裝飾、店員都帶過來，重複的退回金幣
+/* ---------- 餐廳資料 ---------- */
+const LOAD=12,LOAD_COST=10;
+const plate='<ellipse cx="50" cy="80" rx="46" ry="13" fill="#dfe6ee"/><ellipse cx="50" cy="77" rx="46" ry="12" fill="#fff"/>',bowl=c=>`<path d="M8 48h84q-3 40-42 40T8 48Z" fill="${c}"/><ellipse cx="50" cy="48" rx="42" ry="12" fill="#fff"/>`,mug=(c,x='')=>`<path d="M74 40q20-2 18 16t-22 16" fill="none" stroke="#fff" stroke-width="8"/><path d="M16 30h60l-5 58H21Z" fill="#fff" stroke="#cfd8e2" stroke-width="3"/><ellipse cx="46" cy="32" rx="27" ry="7" fill="${c}"/>${x}`,steam='<path d="M34 20q-7-7 0-15M50 18q-7-7 0-15M64 20q-7-7 0-15" stroke="#9db3c6" stroke-width="4" fill="none" stroke-linecap="round"/>';
+// at：在哪個爐臺做；say：點餐時怎麼說；price：學會要多少金幣；sell：賣多少金幣
+const DISH={
+  hamburger:{zh:'漢堡',at:'hot',say:'a hamburger',price:0,sell:1,art:'<path d="M12 44q0-32 38-32t38 32Z" fill="#dd9440"/><g fill="#ffe9c4"><ellipse cx="36" cy="26" rx="4" ry="2.500"/><ellipse cx="52" cy="21" rx="4" ry="2.500"/><ellipse cx="66" cy="29" rx="4" ry="2.500"/></g><path d="M8 46h84l-8 12-12-6-12 7-12-7-12 7-12-7-10 6Z" fill="#5cb34a"/><rect x="11" y="56" width="78" height="12" rx="6" fill="#7b3f1f"/><path d="M12 72h76q0 16-14 16H26q-14 0-14-16Z" fill="#dd9440"/>'},
+  noodles:{zh:'麵',at:'hot',say:'noodles',price:0,sell:1,art:bowl('#e4483f')+'<g stroke="#f0bd4e" stroke-width="5" fill="none" stroke-linecap="round"><path d="M18 48q8-10 16 0t16 0 16 0 14 0M24 42q8-8 16 0t16 0 16 0"/></g><circle cx="66" cy="44" r="8" fill="#fff"/><circle cx="66" cy="44" r="4" fill="#ffb52e"/><path d="m30 40 40-34M38 42 78 12" stroke="#8f4a27" stroke-width="4" stroke-linecap="round"/>'},
+  'hot dog':{zh:'熱狗',at:'hot',say:'a hot dog',price:12,sell:1,art:plate+'<rect x="10" y="42" width="80" height="34" rx="17" fill="#dd9440"/><rect x="4" y="36" width="92" height="20" rx="10" fill="#c44d2c"/><path d="M12 46q8-9 16 0t16 0 16 0 16 0 12 0" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/>'},
+  soup:{zh:'湯',at:'hot',say:'soup',price:12,sell:1,art:steam.replace('<path','<path transform="translate(0 6)"')+bowl('#2f7fc1')+'<ellipse cx="50" cy="48" rx="36" ry="9" fill="#ef8b2d"/><circle cx="38" cy="47" r="4" fill="#5cb34a"/><circle cx="58" cy="50" r="4" fill="#fff"/>'},
+  pizza:{zh:'披薩',at:'hot',say:'a pizza',price:20,sell:2,art:'<path d="M8 20q42-20 84 0L52 94Z" fill="#dd9440"/><path d="M16 28q34-14 68 0L52 86Z" fill="#ffd257"/><g fill="#d63a2f"><circle cx="36" cy="36" r="8"/><circle cx="62" cy="38" r="8"/><circle cx="50" cy="60" r="7"/></g>'},
+  steak:{zh:'牛排',at:'hot',say:'a steak',price:25,sell:2,art:plate+'<path d="M16 56q-4-28 26-28 40-4 42 20 0 24-34 22-32 4-34-14Z" fill="#8a4526"/><path d="M28 50q2-12 16-12" stroke="#c98563" stroke-width="5" fill="none" stroke-linecap="round"/><path d="m44 60 12-18M58 60l12-18" stroke="#5a2912" stroke-width="4"/>'},
+  juice:{zh:'果汁',at:'drink',say:'juice',price:0,sell:1,art:'<path d="M54 26 64 4h14" stroke="#e4483f" stroke-width="6" fill="none"/><path d="M22 24h56l-7 68H29Z" fill="#eaf8ff" stroke="#9db3c6" stroke-width="3"/><path d="M26 40h48l-5 48H31Z" fill="#ff9d1f"/><circle cx="76" cy="28" r="14" fill="#ffb52e" stroke="#fff" stroke-width="3"/>'},
+  milk:{zh:'牛奶',at:'drink',say:'milk',price:8,sell:1,art:'<path d="M24 14h52l-6 76H30Z" fill="#d9ecf7" stroke="#9db3c6" stroke-width="3"/><path d="M27 34h46l-4 52H31Z" fill="#fff"/>'},
+  tea:{zh:'茶',at:'drink',say:'tea',price:10,sell:1,art:steam+mug('#c9842b','<path d="M36 52h22l-11 20Z" fill="#5cb34a"/>')},
+  coffee:{zh:'咖啡',at:'drink',say:'coffee',price:15,sell:2,art:steam+mug('#6b3a1c','<path d="M46 76q-18-12-10-20 6-4 10 3 4-7 10-3 8 8-10 20Z" fill="#8a4b24"/>')},
+  cake:{zh:'蛋糕',at:'sweet',say:'cake',price:0,sell:1,art:plate+'<path d="M14 44 74 30q14 2 14 14v30H14Z" fill="#fff1dc"/><path d="M14 44 74 30q14 2 14 14v6H14ZM14 60h74v6H14Z" fill="#ef5d9b"/><circle cx="62" cy="26" r="9" fill="#e4483f"/>'},
+  cookies:{zh:'餅乾',at:'sweet',say:'cookies',price:8,sell:1,art:plate+'<g><circle cx="34" cy="54" r="22" fill="#d99a4e"/><circle cx="64" cy="48" r="24" fill="#e3ab62"/></g><g fill="#6b3a1c"><circle cx="28" cy="50" r="3.500"/><circle cx="36" cy="62" r="3.500"/><circle cx="58" cy="38" r="4"/><circle cx="72" cy="46" r="4"/><circle cx="60" cy="58" r="4"/></g>'},
+  salad:{zh:'沙拉',at:'sweet',say:'salad',price:10,sell:1,art:'<g fill="#5cb34a"><circle cx="28" cy="40" r="16"/><circle cx="50" cy="32" r="18"/><circle cx="72" cy="40" r="16"/></g>'+bowl('#1d9b6c')+'<g fill="#7fcf62"><circle cx="34" cy="44" r="9"/><circle cx="64" cy="44" r="9"/></g><circle cx="48" cy="42" r="8" fill="#e4483f"/>'},
+  sandwich:{zh:'三明治',at:'sweet',say:'a sandwich',price:12,sell:1,art:plate+'<path d="M12 70 50 14l38 56Z" fill="#f4d9a6"/><path d="M12 70h76v7H12Z" fill="#dd9440"/><path d="M24 60h52l5 7H19Z" fill="#5cb34a"/><path d="M29 51h42l5 8H24Z" fill="#e4483f"/><path d="M35 43h30l5 8H30Z" fill="#ffd23f"/>'},
+  pie:{zh:'派',at:'sweet',say:'pie',price:18,sell:2,art:plate+'<path d="M12 48q0-22 38-22t38 22l-8 24H20Z" fill="#d88a35"/><path d="M12 48q0-22 38-22t38 22q-10 10-19 0-10 10-19 0-10 10-19 0-9 10-19 0Z" fill="#f0b45c"/><path d="M40 36l6 6M54 34l6 6" stroke="#b8683a" stroke-width="4" stroke-linecap="round"/>'},
+  'ice cream':{zh:'冰淇淋',at:'sweet',say:'ice cream',price:20,sell:2,art:'<path d="M28 48h44L50 96Z" fill="#dd9440"/><path d="m36 50 20 28M64 50 44 78" stroke="#b8683a" stroke-width="3"/><circle cx="36" cy="40" r="17" fill="#ff9cc6"/><circle cx="64" cy="40" r="17" fill="#9fe0d2"/><circle cx="50" cy="24" r="18" fill="#fff1c9"/><circle cx="50" cy="6" r="6" fill="#e4483f"/>'}};
+const dart=k=>svg(DISH[k].art);
+const STN={hot:{zh:'熱食',c:'#e4483f',x:3.5,y:3.3,icon:'hamburger',art:'<rect x="4" y="34" width="152" height="62" rx="8" fill="#5f7d9c"/><rect x="4" y="34" width="152" height="12" rx="6" fill="#8fa3b8"/><rect x="22" y="54" width="50" height="34" rx="6" fill="#23324a"/><path d="M30 80q4-14 9-4 6-20 12 0 4-8 9 4Z" fill="#ff9d1f"/><circle cx="94" cy="62" r="6" fill="#ffd23f"/><circle cx="116" cy="62" r="6" fill="#ffd23f"/><circle cx="138" cy="62" r="6" fill="#e4483f"/><path d="M96 18h44v18H96ZM88 20h60" fill="#c9d3de" stroke="#8fa3b8" stroke-width="5"/>'},
+  drink:{zh:'飲料',c:'#2f7fc1',x:6.3,y:3.3,icon:'juice',art:'<rect x="4" y="44" width="152" height="52" rx="8" fill="#2f9fd0"/><rect x="4" y="44" width="152" height="10" rx="5" fill="#8fd6ee"/><rect x="16" y="4" width="34" height="42" rx="6" fill="#ffb52e"/><rect x="58" y="4" width="34" height="42" rx="6" fill="#fff"/><rect x="100" y="4" width="34" height="42" rx="6" fill="#8a4b24"/><path d="M33 46v14M75 46v14M117 46v14" stroke="#23324a" stroke-width="6"/><path d="M24 64h18l-3 20H27ZM66 64h18l-3 20H69ZM108 64h18l-3 20h-12Z" fill="#eaf8ff"/>'},
+  sweet:{zh:'點心',c:'#ef5d9b',x:9.1,y:3.3,icon:'cake',art:'<rect x="4" y="60" width="152" height="36" rx="8" fill="#ef8fb8"/><rect x="10" y="16" width="140" height="48" rx="8" fill="#eaf8ff" stroke="#c05a86" stroke-width="5"/><path d="M12 40h136" stroke="#c05a86" stroke-width="4"/><g fill="#ff9cc6"><circle cx="34" cy="32" r="7"/><circle cx="58" cy="32" r="7"/><circle cx="82" cy="32" r="7"/></g><g fill="#dd9440"><circle cx="42" cy="54" r="7"/><circle cx="70" cy="54" r="7"/><circle cx="98" cy="54" r="7"/><circle cx="124" cy="54" r="7"/></g>'}};
+const FRIDGE=svg('<rect x="18" y="4" width="64" height="136" rx="9" fill="#9fe0d2"/><path d="M18 52h64" stroke="#4fa58f" stroke-width="5"/><path d="M28 24v16M28 64v26" stroke="#23324a" stroke-width="6" stroke-linecap="round"/><path d="M26 140v5M74 140v5" stroke="#23324a" stroke-width="8"/>','0 0 100 148');
+const FAC={cloth:{zh:'漂亮桌巾',does:'每張桌子都鋪上',art:'<path d="M8 36h84v14H8Z" fill="#fff"/><path d="M8 50h84v22q-7 12-14 0-7 12-14 0-7 12-14 0-7 12-14 0-7 12-14 0-7 12-14 0Z" fill="#ef5d9b"/>'},
+  jar:{zh:'小費罐',does:'客人有時多給 1 枚',art:'<path d="M26 26h48v8q10 4 10 16v34q0 10-10 10H26q-10 0-10-10V50q0-12 10-16Z" fill="#d9f1fa" stroke="#6fa9c4" stroke-width="4"/><rect x="22" y="14" width="56" height="13" rx="5" fill="#e4483f"/><g fill="#ffd23f" stroke="#e0a100" stroke-width="3"><circle cx="36" cy="80" r="10"/><circle cx="58" cy="80" r="10"/><circle cx="47" cy="66" r="10"/></g>'},
+  quick:{zh:'快速爐具',does:'煮東西快一倍',art:'<rect x="10" y="40" width="80" height="54" rx="8" fill="#5f7d9c"/><rect x="24" y="56" width="52" height="30" rx="5" fill="#23324a"/><path d="M34 82q5-16 11-5 7-22 14 0 4-8 9 5Z" fill="#ff9d1f"/><path d="M56 2 36 26h12l-6 16 22-24H52Z" fill="#ffd23f"/>'},
+  garden:{zh:'庭園',does:'客人吃飽去散步，有時留下金幣',art:'<rect x="2" y="50" width="96" height="46" rx="10" fill="#7fcf62"/><ellipse cx="66" cy="76" rx="24" ry="12" fill="#6cc5ea"/><path d="M28 34v42" stroke="#8f4a27" stroke-width="8"/><circle cx="28" cy="26" r="22" fill="#3f9b45"/><circle cx="84" cy="58" r="5" fill="#ef5d9b"/><circle cx="46" cy="88" r="5" fill="#ffd23f"/>'}};
+// 客人：最愛的菜、什麼時候會來；第三次來會送感謝信
+const GUEST={bear:{zh:'大熊',fav:'hamburger',mail:['You are a great cook.','你真會煮菜。']},cat:{zh:'橘貓',fav:'noodles',mail:['The food is so good. I love it!','東西好好吃，我好喜歡！']},pig:{zh:'小豬',fav:'cake',mail:['Your cake is so sweet.','你的蛋糕好甜。']},
+  dog:{zh:'小狗',fav:'hot dog',mail:['You are my good friend.','你是我的好朋友。']},mouse:{zh:'老鼠',fav:'cookies',mail:['See you again soon!','很快再見面喔！']},fox:{zh:'狐狸',fav:'soup',mail:['Thank you for the yummy food.','謝謝你做的美味餐點。']},monkey:{zh:'猴子',fav:'ice cream',mail:['I am very happy here.','我在這裡好開心。']},tiger:{zh:'老虎',fav:'steak',mail:['This is the best restaurant!','這是最棒的餐廳！']},
+  panda:{zh:'熊貓',fav:'juice',star:6,mail:['I like your restaurant.','我喜歡你的餐廳。']},lion:{zh:'獅子',fav:'pizza',star:14,mail:['My family loves the pizza.','我的家人都愛這個披薩。']}};
+// 舊版百貨的貨改成食材，裝飾、店員和金幣都留著
 const store=()=>{
-  if(!db.store){
-    const S={stock:0,shelf:{},items:[],staff:[],pos:{},sold:0},old=Object.values(db.shops||{});
-    for(const o of old){S.stock+=o.stock||0;S.sold+=o.sold||0;Object.assign(S.shelf,o.shelf);
+  let S=db.store;
+  if(!S){
+    const old=Object.values(db.shops||{});S={stock:0,items:[],staff:[],pos:{},sold:0};
+    for(const o of old){S.stock+=o.stock||0;S.sold+=o.sold||0;S.stock+=Object.values(o.shelf||{}).reduce((a,b)=>a+b,0);
       for(const k of o.items||['lights','rack','rug'].slice(0,o.up||0))S.items.includes(k)||db.decos.includes(k)?db.coins+=PRICE[k]:S.items.push(k);
       for(const k of o.staff||(o.up>3?['cashier']:[]))S.staff.includes(k)?db.coins+=PRICE[k]:S.staff.push(k)}
-    if(!old.length)S.stock=LOAD;for(const k in WORDS)S.shelf[k]??=1;db.store=S;db.shops={};save();
+    if(!old.length)S.stock=LOAD;db.store=S;db.shops={};
   }
-  return db.store};
-const goodsOf=()=>store().stock+Object.values(store().shelf).reduce((a,b)=>a+b,0);
+  if(!S.menu){S.stock+=Object.values(S.shelf||{}).reduce((a,b)=>a+b,0);delete S.shelf;S.menu=Object.keys(DISH).filter(k=>!DISH[k].price);S.fac=[];S.guests={};S.pos={};save()}
+  return S};
+const stars=()=>{const S=store();return new Set([...db.decos,...S.items]).size+S.menu.length-4+S.fac.length*2};
+const comes=k=>store().menu.includes(GUEST[k].fav)&&stars()>=(GUEST[k].star||0);
 const FIT={
   lights:{zh:'彩色燈串',art:'<path d="M2 24q24 34 48 0 24 34 48 0" fill="none" stroke="#23324a" stroke-width="4"/><circle cx="26" cy="50" r="13" fill="#e4483f"/><circle cx="50" cy="36" r="13" fill="#ffd23f"/><circle cx="74" cy="50" r="13" fill="#2f7fc1"/>'},
-  rack:{zh:'商品展示架',art:'<path d="M6 44h88v9H6ZM6 86h88v9H6Z" fill="#b8683a"/><circle cx="26" cy="31" r="13" fill="#e4483f"/><path d="M50 18h26v26H50Z" fill="#ffd23f"/><path d="M16 60h26v26H16Z" fill="#2f7fc1"/><circle cx="68" cy="73" r="13" fill="#63b84d"/>'},
+  rack:{zh:'展示架',art:'<path d="M6 44h88v9H6ZM6 86h88v9H6Z" fill="#b8683a"/><circle cx="26" cy="31" r="13" fill="#e4483f"/><path d="M50 18h26v26H50Z" fill="#ffd23f"/><path d="M16 60h26v26H16Z" fill="#2f7fc1"/><circle cx="68" cy="73" r="13" fill="#63b84d"/>'},
   rug:{zh:'漂亮地毯',art:'<ellipse cx="50" cy="56" rx="46" ry="26" fill="#ef5d9b"/><ellipse cx="50" cy="56" rx="35" ry="18" fill="none" stroke="#fff" stroke-width="4"/>'}};
-const STAFF={cashier:{zh:'收銀員',does:'幫你收錢',pet:'frog'},stocker:{zh:'補貨員',does:'幫你補貨',pet:'koala'}};
-const PRICE={star:8,balloon:8,lamp:10,bell:10,kite:10,flower:12,pot:12,rainbow:15,wheel:15,lights:20,rug:25,rack:30,cashier:50,stocker:50};
-// 每買兩樣裝飾，每天多一位客人，最多 8 位
-const crowd=()=>Math.min(8,4+(store().items.length>>1));
+const STAFF={cashier:{zh:'服務生',does:'點餐、上菜、收錢',pet:'frog'},stocker:{zh:'廚師',does:'幫你煮客人點的菜',pet:'koala'}};
+const PRICE={star:8,balloon:8,lamp:10,bell:10,kite:10,flower:12,pot:12,rainbow:15,wheel:15,lights:20,rug:25,rack:30,cashier:50,stocker:50,cloth:15,jar:20,quick:30,garden:60};for(const k in DISH)PRICE[k]=DISH[k].price;
+// 每 3 顆星，每天多一位客人，最多 8 位
+const crowd=()=>Math.min(8,4+(stars()/3|0));
 const SKILLS={spell:'拼',read:'讀',listen:'聽'};
-const hist=(k,s)=>(db.words[k]??={})[s]??=[];
+const hist=(k,s)=>db.words[k]?.[s]||[];
 const mark=(k,s,ok)=>{db.words[k]={...db.words[k],[s]:[...hist(k,s),ok?1:0].slice(-5)};save()};
 const level=(k,s)=>{const h=hist(k,s);return !h.length?0:!h.at(-1)?1:h.length>1&&h.at(-2)?3:2};
-const learnedWord=k=>Object.keys(SKILLS).every(s=>level(k,s)>=2);
+const canSpell=k=>k.length>1&&!k.includes('.');
+const learnedWord=k=>!!db.words[k]&&Object.keys(SKILLS).every(s=>s==='spell'&&!canSpell(k)||level(k,s)>=2);
 const sayRec=t=>db.says[t]??={read:0,mean:[]};
 // 不熟、沒練過的先出現
 const weakest=(ks,s,n)=>[...ks].map(k=>[level(k,s)+Math.random()*.9,k]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
@@ -564,7 +662,7 @@ function shelf(opts,lines){
 }
 const pics=ks=>ks.map(id=>({id}));
 const optEl=k=>[...$('shelf').children].find(e=>e.dataset.k===k);
-const label=(k,h)=>{const e=optEl(k)?.querySelector('b');if(e)e.innerHTML=h};
+const label=(k,h)=>{const e=optEl(k)?.querySelector('b');if(e){e.className=k.length>9?'lg':'';e.innerHTML=h?`<span>${h}</span>`:''}};
 addEventListener('resize',()=>{const n=$('shelf').querySelectorAll('.fruit').length;if(n)document.documentElement.style.setProperty('--cols',innerHeight>innerWidth&&n>4?3:Math.max(n,3))});
 
 /* 點一下或拖過去，都只算一次 */
@@ -620,13 +718,13 @@ async function give(k,direct){
 
 /* 拼字：先拼音節塊，會了再拼字母 */
 function spell(k){
-  const W=WORDS[k],easy=level(k,'spell')<2,goal=easy?W.parts:[...k],fixed=x=>x==='-';
+  const W=WORDS[k],easy=level(k,'spell')<2&&W.parts.length>1||k.length>8||k.includes(' '),goal=easy?W.parts:[...k],fixed=x=>/^[-' .]$/.test(x);
   let extra=[];
-  if(easy){const pool=keysOf(W.u).flatMap(x=>WORDS[x].parts).filter(p=>!k.includes(p)&&!fixed(p)&&Math.abs(p.length-goal[0].length)<2);extra=shuffle([...new Set(pool)]).slice(0,1)}
-  let tiles=[...goal.filter(x=>!fixed(x)),...extra],t=0;do tiles=shuffle(tiles);while(tiles.join('')===goal.join('')&&++t<30);
+  if(easy){const pool=sibs(k).flatMap(x=>WORDS[x].parts).filter(p=>!k.includes(p)&&!fixed(p)&&Math.abs(p.length-goal[0].length)<2);extra=shuffle([...new Set(pool)]).slice(0,1)}
+  let tiles=[...goal.filter(x=>!fixed(x)),...extra],t=0;do tiles=shuffle(tiles);while(tiles.join('')===goal.filter(x=>!fixed(x)).join('')&&++t<30);
   return new Promise(res=>{
     const me=run;let at=0,miss=0,row=0,done=false;cur={say:k,reveal:()=>showWord(colored(k)),res};open=true;replays=0;
-    const s=$('shelf');s.className='spell';
+    const s=$('shelf');s.className='spell'+(k.length>7?' lots':'');
     s.innerHTML=`<div class="slots" lang="en">${goal.map(x=>`<span class="${fixed(x)?'full':''}">${fixed(x)?x:''}</span>`).join('')}</div><div class="tiles" lang="en"></div>`;
     const slots=[...s.firstChild.children],box=s.lastChild;
     const next=()=>{while(at<goal.length&&fixed(goal[at]))at++;slots.forEach((e,i)=>e.classList.toggle('next',i===at))};
@@ -649,11 +747,11 @@ function spell(k){
 }
 
 /* ---------- 一家店的流程 ---------- */
-const NAME={learn:'認一認',spell:'拼一拼',read:'讀一讀',guest:'聽和回答',talk:'念一念'};
+const NAME={listen:'聽一聽',learn:'認一認',spell:'拼一拼',read:'讀一讀',guest:'聽和回答',talk:'念一念'};
 const showGuest=async(p,A)=>{const g=$('guest');$('bubble').className='hide';if(!g.classList.contains('out')&&!g.classList.contains('gone')){g.className='gone';await A(wait(600))}g.style.transition='none';g.className='out';g.innerHTML=pet(p);g.offsetWidth;g.style.transition='';g.className='';await A(wait(760))};
-const others=(k,n)=>shuffle(keysOf(WORDS[k].u).filter(x=>x!==k)).slice(0,n);
+const others=(k,n)=>{const l=[];for(const x of [...shuffle(sibs(k)),...shuffle(byTopic?gradeKeys(TOP[k].g):[])])if(l.length<n&&x!==k&&![k,...l].some(y=>clash(x,y)))l.push(x);return l};
 async function play(units,review){
-  const me=++run,A=async p=>{const r=await p;if(me!==run)throw STOP;return r};
+  backTo='book';byTopic=false;const me=++run,A=async p=>{const r=await p;if(me!==run)throw STOP;return r};
   closeRoom();purse();let won=0;const pay=ok=>{const c=ok?2:1;won+=c;earn(c)};playing=true;const ks=units.flatMap(keysOf),got=new Set(),n=review?4:3;
   const total=(review?0:1)+n+n+4+3;let done=0;
   const step=s=>{$('prog').firstChild.textContent=NAME[s];$('prog').lastChild.style.setProperty('--p',done/total*100+'%')};
@@ -693,9 +791,36 @@ async function play(units,review){
     db.games++;for(const u of units){db.played[u]=(db.played[u]||0)+(review?0:1)}save();finish([...got],units,review,won);
   }catch(e){if(e!==STOP)throw e}
 }
-function learn(u){
-  const U=UNITS[u],ks=keysOf(u),seen=new Set(),me=run;shelf(pics(ks));$('learnBar').hidden=false;$('learnMsg').textContent='點一點，聽聽看，跟著念';
-  $('learnGo').hidden=!db.played[u];$('learnGo').classList.remove('ready');
+/* 分級單字一回合：5 個字，認 → 聽 → 讀 → 拼 */
+const seenWord=k=>Object.keys(SKILLS).some(s=>level(k,s));
+function pickWords(l){ // 最多兩個還不熟的，其餘是新字；都學過了就練最不熟的
+  const sum=k=>Object.keys(SKILLS).reduce((a,s)=>a+(s==='spell'&&!canSpell(k)?3:level(k,s)),0)+Math.random()*.9,weak=l.filter(k=>seenWord(k)&&!learnedWord(k)).sort((a,b)=>sum(a)-sum(b)),fresh=l.filter(k=>!seenWord(k));
+  const a=[...weak.slice(0,2),...fresh].slice(0,5);for(const k of [...weak,...[...l].sort((a,b)=>sum(a)-sum(b))])if(a.length<5&&!a.includes(k))a.push(k);return a;
+}
+async function playWords(list,view,review){
+  const me=++run,A=async p=>{const r=await p;if(me!==run)throw STOP;return r};
+  closeRoom();purse();backTo=view;byTopic=true;playing=true;let won=0,done=0;const pay=ok=>{const c=ok?2:1;won+=c;earn(c)},got=new Set(),ks=pickWords(list),sp=ks.filter(canSpell),total=1+ks.length*2+sp.length;
+  const step=s=>{$('prog').firstChild.textContent=NAME[s];$('prog').lastChild.style.setProperty('--p',done/total*100+'%')},tick=s=>{done++;step(s)};
+  $('street').hidden=$('end').hidden=$('talk').hidden=true;$('home').hidden=$('prog').hidden=$('counter').hidden=$('yard').hidden=false;$('guest').className='out';$('bubble').className='hide';shelf([]);step('learn');
+  try{
+    tip('準備聲音中…');await A(Promise.race([Promise.all([...new Set(ks.map(k=>TOP[k].g))].map(voiceFile)),wait(12000)]));tip('');
+    if(!review)await A(learn(null,ks));tick('learn');const bag=shuffle(Object.keys(PETS));
+    for(const kind of ['listen','read','spell']){
+      step(kind);shelf([]);await showGuest(bag.pop(),A);let i=0;
+      for(const k of shuffle(kind==='spell'?sp:ks)){
+        let first;const t=full(k),show=()=>showWord(WORDS[k].a+colored(k));
+        if(kind==='spell'){showWord('');showHint(WORDS[k].art);$('say').hidden=false;$('bubble').className='';tip(i++?'':'聽一聽，把單字拼出來');first=await A(spell(k))}
+        else{const read=kind==='read';showHint('');showWord(read?t:'');$('say').hidden=read;$('bubble').className='';tip(i++?'':read?'自己念念看，是哪一個意思？':'聽一聽，是哪一個？');
+          first=await A(choose({opts:shuffle([k,...others(k,3)]),right:k,say:t,silent:read,praise:t,reveal:show,win:show,onMiss:(m,x)=>{show();label(x,x)}}))}
+        mark(k,kind,first);pay(first);if(first)got.add(k);tick(kind);tip('');$('bubble').className='hide';await A(wait(200));
+      }
+    }
+    $('guest').className='gone';shelf([]);await A(wait(400));db.games++;save();finish([...got],null,review,won);
+  }catch(e){if(e!==STOP)throw e}
+}
+function learn(u,list){
+  const U=UNITS[u],ks=list||keysOf(u),seen=new Set(),me=run;shelf(pics(ks));$('learnBar').hidden=false;$('learnMsg').textContent='點一點，聽聽看，跟著念';
+  $('learnGo').hidden=list?!ks.every(seenWord):!db.played[u];$('learnGo').classList.remove('ready');
   return new Promise(res=>{
     cur={tap:k=>{sPop();seen.add(k);label(k,WORDS[k].a+colored(k));say2(`${k}，${WORDS[k].zh}`);speak(full(k),.1);$('learnMsg').innerHTML=`${WORDS[k].a}${colored(k)}　${WORDS[k].zh}`;if(seen.size===ks.length){$('learnGo').hidden=false;$('learnGo').classList.add('ready')}}};
     $('learnGo').onclick=()=>{if(me!==run)return;hush();cur=null;$('learnBar').hidden=true;res()};
@@ -756,16 +881,16 @@ function talk(t,zh){
 let pending=0;
 const purse=()=>{$('purse').innerHTML=COIN+(db.coins-pending);$('purse').hidden=false};
 function earn(c){db.coins+=c;save();purse();$('purse').insertAdjacentHTML('beforeend',`<em>+${c}</em>`);$('purse').classList.remove('up');$('purse').offsetWidth;$('purse').classList.add('up')}
-/* 百貨地圖：位置以「一個小人物的寬度」為單位，16 × 11 格；鏡頭跟著店長 */
+/* 餐廳地圖：位置以「一個小人物的寬度」為單位，16 × 11 格；鏡頭跟著店長 */
 let M=null;
 const mapEl=$('map'),WW=16,WH=11,KEEPER='rabbit';
-const DEPT={age:{zh:'蛋糕',x:3.9,y:3.1},feel:{zh:'心情',x:12.1,y:3.1},toy:{zh:'玩具',x:3.78,y:6.25},color:{zh:'氣球',x:12.22,y:6.25}};
-const DESK=[8,7.92],FRONT=[8,10.2],PICK=[13.2,9.8],TILL=[5.2,8.7],REST=[12.3,9.1];
-const WALLS=[[-1,5,7.45,6.35],[8.55,5,17,6.35],[5.9,7.98,10.1,8.8]]; // 走不過去：第二排貨架、櫃台
-const PLACE={star:[.8,1.5],kite:[2,1.5],balloon:[6,1.5],rainbow:[7.4,1.5],bell:[8.9,1.5],lamp:[10.1,1.5],lights:[14.6,1.5],flower:[.7,8.6],wheel:[1.9,9.4],rack:[3.4,8.8],pot:[15.4,8.1],rug:[8,10.4]};
+const TABLES=[[2.4,7.7],[5.7,7.7],[9,7.7]],HOME=[4.1,5.6],TILL=[7.4,5.9],REST=[10.4,4.6],FRIDGE_AT=[1.1,3.3],DOOR=[-.8,9.7];
+const WALLS=TABLES.map(([x,y])=>[x-1,y-.75,x+1,y+.1]); // 走不過去：桌子
+const seat=t=>[TABLES[t][0],TABLES[t][1]-.42],serveAt=t=>[TABLES[t][0]+1.4,TABLES[t][1]+.02],enterAt=t=>[TABLES[t][0]-1.3,TABLES[t][1]+.3];
+const PLACE={star:[.8,1.5],kite:[2.1,1.5],balloon:[4.9,1.5],rainbow:[7.7,1.5],bell:[10.4,1.5],lamp:[11.4,1.5],lights:[13.6,1.5],flower:[.6,6.2],wheel:[11.7,5],rack:[1.6,10.9],pot:[10.6,6.9],rug:[5.7,10.2]};
 const WIDE={lights:2.4,rug:4.4,rack:1.5};
 const mini=(p,apron)=>pet(p).replace('viewBox="0 0 200 240"','viewBox="0 -28 200 286"').replace('<g class="bob">','<g fill="#23324a"><ellipse cx="72" cy="246" rx="25" ry="11"/><ellipse cx="128" cy="246" rx="25" ry="11"/></g><g class="bob">').replace('</g></svg>',(apron?'<path d="M64 184h72v56H64Z" fill="#fff"/><path d="M80 206h40v18H80Z" fill="#dbe2ea"/>':'')+'</g></svg>');
-function closeRoom(){if(M?.me.items.length)putBack();inBiz=false;pending=0;M=null;$('mall').hidden=$('shopview').hidden=$('plate').hidden=true;$('tip').hidden=true}
+function closeRoom(){if(M)putBack();pending=0;M=null;$('mall').hidden=$('book').hidden=$('shopview').hidden=$('plate').hidden=true;$('tip').hidden=true}
 function measure(){
   if(!M)return;const b=mapEl.getBoundingClientRect();M.W=b.width;M.H=b.height;M.s=Math.max(b.width/WW,b.height/WH,Math.min(100,b.width/6.6,b.height/5.2));
   mapEl.style.setProperty('--s',M.s+'px');M.actors.forEach(put);M.props.forEach(f=>f());M.snap=true;
@@ -774,9 +899,9 @@ mapEl.addEventListener('scroll',()=>{mapEl.scrollLeft=mapEl.scrollTop=0}); // �
 new ResizeObserver(measure).observe(mapEl); // 下方列變高或變矮時，地圖跟著調整
 /* 鏡頭：跟著店長；用手指拖地板可以到處看 */
 function camera(m){
-  if(M!==m)return;const s=m.s,me=m.me;
+  if(M!==m)return;const s=m.s,me=m.focus||m.me;
   if(m.drag?.edge){const[x,y]=m.drag.edge;if(x||y){m.cx+=x*7;m.cy+=y*7;bound(m);m.drag.move()}}
-  else if(!m.free){let tx=me.x*s-m.W/2,ty=me.y>7.2?10.6*s-m.H:me.y<4.6?4.2*s-m.H:(me.y-.6)*s-m.H/2;const c=bound({...m,cx:tx,cy:ty}),k=m.snap||Math.hypot(c.cx-m.cx,c.cy-m.cy)<.6?1:.14;m.cx+=(c.cx-m.cx)*k;m.cy+=(c.cy-m.cy)*k;m.snap=false}
+  else if(!m.free){let tx=me.x*s-m.W/2,ty=me.y>6.6?Math.max(me.y+.35,8.4)*s-m.H+Math.min(s*1.6,Math.max(0,m.H-s*5)):me.y<4.8?Math.min(4.6*s-m.H,1.4*s-54):(me.y-.6)*s-m.H/2;const c=bound({...m,cx:tx,cy:ty}),k=m.snap||Math.hypot(c.cx-m.cx,c.cy-m.cy)<.6?1:.14;m.cx+=(c.cx-m.cx)*k;m.cy+=(c.cy-m.cy)*k;m.snap=false}
   m.world.style.transform=`translate(${-m.cx}px,${-m.cy}px)`;requestAnimationFrame(()=>camera(m));
 }
 const bound=m=>{const w=WW*m.s-m.W,h=WH*m.s-m.H;m.cx=Math.max(0,Math.min(w,m.cx));m.cy=Math.max(Math.min(-54,h),Math.min(h,m.cy));return m};
@@ -797,7 +922,7 @@ function route(a,b){
   const w=[];for(let i=P.length-1;i;i=F[i])w.unshift(P[i]);return w;
 }
 function walk(a,x,y,fast=6.5){
-  const id=++a.t,way=route(a,{x,y}),m=M;let last=performance.now();a.e.classList.add('go');if(a===m.me)m.free=false;
+  const id=++a.t,way=route(a,{x,y}),m=M;let last=performance.now();a.e.classList.add('go');if(a===m.me){m.free=false;m.focus=null}
   return new Promise(res=>{const f=now=>{
     if(a.t!==id||M!==m||!a.e.isConnected)return res(false);
     let go=Math.max(0,Math.min(60,now-last))/1000*fast;last=now;
@@ -805,57 +930,58 @@ function walk(a,x,y,fast=6.5){
     put(a);if(way.length)requestAnimationFrame(f);else{a.e.classList.remove('go');res(true)}
   };requestAnimationFrame(f)});
 }
-function drawCarry(a){a.e.querySelector('.carry')?.remove();const h=a.box?BOX:a.items.map(artOf).join('');a.e.classList.toggle('full',!!h);if(h)a.e.insertAdjacentHTML('beforeend',`<div class="carry">${h}</div>`);if(a===M.me)drawOrder()}
-const standAt=k=>{const D=DEPT[WORDS[k].u],l=keysOf(WORDS[k].u);return[D.x+(l.indexOf(k)-(l.length-1)/2)*1.2,D.y]};
-const standEl=k=>M.world.querySelector(`.stand[data-k="${k}"]`);
+function drawCarry(a){a.e.querySelector('.carry')?.remove();const h=a.items.map(dart).join('');a.e.classList.toggle('full',!!h);if(h)a.e.insertAdjacentHTML('beforeend',`<div class="carry">${h}</div>`);if(a===M.me)drawOrder()}
+const barTip=t=>{$('barTip').textContent=t};
+const plateText=()=>{$('plate').innerHTML=`★ ${stars()}<span>小兔餐廳</span>`};
 function refresh(){
-  const S=store();
-  for(const k in WORDS){const e=standEl(k),n=S.shelf[k];e.classList.toggle('empty',!n);e.classList.toggle('need',M.me.box&&n<FULL);e.querySelector('i').innerHTML=Array.from({length:FULL},(_,i)=>`<u class="${i<n?'on':''}"></u>`).join('')}
-  $('store').querySelector('b').textContent=S.stock;
+  const S=store();$('store').querySelector('b').textContent=S.stock;
+  for(const u in STN){const e=M.stn[u],j=M.job[u];e.querySelectorAll('.out,.time,.ready').forEach(x=>x.remove());if(j)e.insertAdjacentHTML('beforeend',`${j.ok?'<div class="ready"></div>':''}<div class="out ${j.ok?'':'ing'}">${dart(j.k)}</div>${j.ok?'':`<div class="time" style="--t:${j.end-j.t0}ms;"></div>`}`);if(j&&!j.ok)e.querySelector('.time').style.setProperty('--d','0')}
   if(M.selling&&!S.stock&&!$('buy'))buyBtn();else if(M.selling&&S.stock)$('buy')?.remove();drawOrder();
 }
-const barTip=t=>{$('barTip').textContent=t};
-const at=(k,on)=>$('nav').querySelector(`[data-go=${k}]`)?.classList.toggle('need',!!on);
-/* 下方：客人要的東西、快速走到各部門 */
-// 每樣東西的狀態：ok 已交給客人、has 拿在手上、空字串還沒拿（同樣的東西要兩份就要拿兩份）
-const state=c=>{const mine=[...M.me.items];return c.want.map(w=>{if(w.ok)return'ok';const i=mine.indexOf(w.k);if(i<0)return'';mine.splice(i,1);return'has'})};
+// 客人要的每一樣：ok 已上桌、has 拿在手上、cook 正在煮或煮好了、空字串還沒做
+function state(c,mine=[...M.me.items]){
+  const made=[...Object.values(M.job).filter(Boolean).map(j=>j.k),...(M.till?.items||[])];
+  return c.want.map(w=>{if(w.ok)return'ok';let i=mine.indexOf(w.k);if(i>=0){mine.splice(i,1);return'has'}i=made.indexOf(w.k);if(i>=0){made.splice(i,1);return'cook'}return''});
+}
+const waiting=()=>M?.cust?.st==='wait';
+/* 下方：客人點的菜、快速走到各個地方 */
+const at=(k,on)=>{$('nav').querySelector(`[data-go=${k}]`)?.classList.toggle('need',!!on);M.stn[k]?.classList.toggle('need',!!on)};
 function drawOrder(){
-  const c=M.cust,S=store(),me=M.me,o=$('order'),st=c?.ready?state(c):[];o.hidden=!c?.ready;
-  if(c?.ready)o.innerHTML='<span>客人要</span>'+c.want.map((w,i)=>`<i class="${st[i]}">${artOf(w.k)}</i>`).join('');
-  const left=c?.ready?c.want.filter((w,i)=>!st[i]):[];
-  for(const u in DEPT)at(u,M.hint&&left.some(w=>WORDS[w.k].u===u));
-  at('desk',c?.ready&&!left.length);at('box',M.selling&&!M.helper&&!me.box&&S.stock&&left.some(w=>!S.shelf[w.k]));
+  const c=M.cust,o=$('order'),w=waiting(),st=w?state(c):[];o.hidden=!w;
+  if(w)o.innerHTML='<span>客人點</span>'+c.want.map((x,i)=>`<i class="${st[i]}">${dart(x.k)}</i>`).join('');
+  for(const u in STN)at(u,w&&(M.hint&&!M.helper&&c.want.some((x,i)=>!st[i]&&DISH[x.k].at===u)||!M.till&&M.job[u]?.ok&&c.want.some(x=>!x.ok&&x.k===M.job[u].k)));
+  at('guest',c?.st==='order'&&!M.till||w&&st.includes('has')&&!st.includes('')&&!st.includes('cook'));
 }
 function drawNav(){
   $('nav').innerHTML='';const b=(k,art,zh,fn)=>{const e=document.createElement('button');e.dataset.go=k;e.innerHTML=art+`<span>${zh}</span>`;e.onclick=fn;$('nav').append(e)};
-  for(const u in DEPT)b(u,UNITS[u].cover,DEPT[u].zh,()=>{sPop();walk(M.me,DEPT[u].x,DEPT[u].y+.75)});
-  b('desk',COIN,'櫃台',()=>{sPop();walk(M.me,...DESK)});b('box',PILE,'倉庫',useStore);
+  for(const u in STN)b(u,dart(STN[u].icon),STN[u].zh,()=>useStation(u));
+  b('guest',pet('cat'),M.selling?'客人':'餐桌',()=>M.cust?tapGuest():(sPop(),walk(M.me,...serveAt(1))));
 }
 function buyBtn(){
-  btn2('buy','plain',`進貨 ${LOAD} 份 ${COIN} ${LOAD_COST}`,()=>{if(db.coins-pending<LOAD_COST)return;db.coins-=LOAD_COST;store().stock+=LOAD;save();sYes();purse();barTip('貨送到倉庫了！');refresh();if(!M.selling)menu('貨送到倉庫了！')});buyState();
+  btn2('buy','plain',`買食材 ${LOAD} 份 ${COIN} ${LOAD_COST}`,()=>{if(db.coins-pending<LOAD_COST)return;db.coins-=LOAD_COST;store().stock+=LOAD;save();sYes();purse();barTip('食材送到冰箱了！');refresh();if(!M.selling)menu('食材送到冰箱了！')});buyState();
 }
 const buyState=()=>{const b=$('buy');if(b)b.disabled=db.coins-pending<LOAD_COST};
 function btn2(id,cls,h,fn){const b=document.createElement('button');b.id=id;b.className=cls;b.innerHTML=h;b.onclick=fn;$('acts2').append(b);return b}
 function menu(t){
-  const g=goodsOf();$('acts2').innerHTML='';
-  barTip(t||(g?'點地板走動，裝飾可以拖著擺':db.coins<LOAD_COST?'沒有貨了，去學習賺金幣再來進貨':'沒有貨了，先進貨吧'));
-  if(g)btn2('sell','big','開門做生意',()=>{wake();biz()});
+  const g=store().stock;$('acts2').innerHTML='';
+  barTip(t||(g?'點地板走動，裝飾可以拖著擺':db.coins<LOAD_COST?'沒有食材了，去學習賺金幣再來買':'沒有食材了，先買食材吧'));
+  if(g)btn2('sell','big','開門營業',()=>{wake();biz()});
   if(db.coins<LOAD_COST)btn2('toLearn',g?'plain':'big','去學習賺金幣',()=>street());else buyBtn();
-  btn2('mallBtn','plain','裝飾・雇店員',()=>mall());
+  btn2('mallBtn','plain','升級餐廳',()=>mall());btn2('bookBtn','plain','客人圖鑑',book);
 }
 function buildMap(selling){
-  const S=store();inBiz=true;const world=document.createElement('div');world.id='world';mapEl.innerHTML='';mapEl.append(world);mapEl.className=selling?'open':'';
-  M={selling,world,actors:[],props:[],cust:null,W:1,H:1,s:60,cx:0,cy:0,snap:true};$('shopview').hidden=false;$('plate').textContent='小動物百貨';$('plate').hidden=false;purse();
-  const box=(cls,x,y,w,h,z,html='')=>`<div class="${cls}" style="left:calc(var(--s)*${x});top:calc(var(--s)*${y});width:calc(var(--s)*${w});height:calc(var(--s)*${h});z-index:${z}">${html}</div>`;
-  let h=box('wall',0,-3,WW,4.7,0);
-  for(const[u,D]of Object.entries(DEPT)){const top=D.y<4;h+=`<div style="--c:${UNITS[u].c}">`+box('zone',D.x<8?.15:8.55,top?1.75:4.9,7.3,2.65,0)+box('sign',D.x-1.25,top?.75:4.3,2.5,.58,2,D.zh+'部')+'</div>'}
-  world.innerHTML=h+`<div id="desk" style="z-index:${zOf(8.7)}"></div>`;
-  for(const k in WORDS){const[x,y]=standAt(k),b=document.createElement('button');b.className='stand';b.dataset.k=k;b.style.cssText=`left:calc(var(--s)*${x});top:calc(var(--s)*${y});z-index:${zOf(y)}`;b.innerHTML=artOf(k)+'<i></i>';b.setAttribute('aria-label',WORDS[k].zh+'貨架');b.onclick=()=>useStand(k);world.append(b)}
-  const st=document.createElement('button');st.id='store';st.style.zIndex=zOf(9.6);st.innerHTML=PILE+'<b></b>';st.setAttribute('aria-label','倉庫');st.onclick=useStore;world.append(st);
+  const S=store(),world=document.createElement('div');world.id='world';mapEl.innerHTML='';mapEl.append(world);mapEl.className=selling?'open':'';
+  M={selling,world,actors:[],props:[],cust:null,W:1,H:1,s:60,cx:0,cy:0,snap:true,job:{hot:null,drink:null,sweet:null},stn:{},tbl:[]};$('shopview').hidden=false;plateText();$('plate').hidden=false;purse();
+  const box=(cls,x,y,w,h,z)=>`<div class="${cls}" style="left:calc(var(--s)*${x});top:calc(var(--s)*${y});width:calc(var(--s)*${w});height:calc(var(--s)*${h});z-index:${z}"></div>`;
+  world.innerHTML=box('wall',0,-3,WW,4.7,0)+`<div style="--c:#9db3c6">${box('zone',.15,1.75,10.7,2.7,0)}</div>`+box('garden'+(S.fac.includes('garden')?'':' shut'),11.3,1.95,4.55,8.9,0);
+  for(const[u,D]of Object.entries(STN)){const b=document.createElement('button');b.className='stn';b.dataset.u=u;b.style.cssText=`left:calc(var(--s)*${D.x});top:calc(var(--s)*${D.y});z-index:${zOf(D.y)};--c:${D.c}`;b.innerHTML=svg(D.art,'0 0 160 100')+`<span class="tag2">${D.zh}</span>`;b.setAttribute('aria-label',D.zh+'臺');b.onclick=()=>useStation(u);world.append(b);M.stn[u]=b}
+  TABLES.forEach(([x,y])=>{const d=document.createElement('div');d.className='tbl';d.style.cssText=`left:calc(var(--s)*${x});top:calc(var(--s)*${y});z-index:${zOf(y)}`;
+    d.innerHTML=svg('<path d="M30 40v46M170 40v46" stroke="#6b351b" stroke-width="12"/><rect x="4" y="14" width="192" height="34" rx="14" fill="#b8683a"/><rect x="4" y="10" width="192" height="28" rx="14" fill="#d58a55"/>'+(S.fac.includes('cloth')?'<path d="M22 10h156l8 44q-9 12-19 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-9 12-25 0Z" fill="#fff"/><path d="M20 26h160l3 12H17Z" fill="#ef5d9b"/>':''),'0 0 200 90')+'<div class="on"></div>';world.append(d);M.tbl.push(d)});
+  const st=document.createElement('button');st.id='store';st.style.cssText=`left:calc(var(--s)*${FRIDGE_AT[0]});top:calc(var(--s)*${FRIDGE_AT[1]});width:calc(var(--s)*1.15);z-index:${zOf(FRIDGE_AT[1])}`;st.innerHTML=FRIDGE+'<b></b>';st.setAttribute('aria-label','冰箱');st.onclick=async()=>{sPop();if(await walk(M.me,FRIDGE_AT[0],FRIDGE_AT[1]+.7)&&M)barTip(`冰箱裡有 ${store().stock} 份食材`)};world.append(st);
   for(const k of[...new Set([...db.decos,...S.items])])prop(k);
-  M.me=actor(KEEPER,DESK,'me');
-  if(S.staff.includes('cashier'))M.till=actor('frog',TILL,'staff','收銀');
-  if(S.staff.includes('stocker'))M.helper=actor('koala',REST,'staff','補貨');
+  M.me=actor(KEEPER,HOME,'me');
+  if(S.staff.includes('cashier'))M.till=actor('frog',TILL,'staff','服務生');
+  if(S.staff.includes('stocker'))M.helper=actor('koala',REST,'staff','廚師');
   drawNav();
 }
 /* 裝飾：用手指或滑鼠拖到任何地方，靠近邊緣時地圖會跟著移動；也可以用方向鍵 */
@@ -878,131 +1004,186 @@ mapEl.addEventListener('pointerdown',e=>{looked=false;if(M&&!e.button)look={id:e
 addEventListener('pointermove',e=>{if(!look||e.pointerId!==look.id||!M||M.drag)return;const dx=e.clientX-look.x,dy=e.clientY-look.y;if(!looked&&Math.hypot(dx,dy)<12)return;looked=true;M.free=true;M.cx=look.cx-dx;M.cy=look.cy-dy;bound(M)});
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{look=null});
 mapEl.addEventListener('click',e=>{if(looked){looked=false;e.stopPropagation();e.preventDefault()}},true);
-const floor=(x,y)=>{x=Math.min(15.6,Math.max(.4,x));y=Math.min(10.8,Math.max(3.4,y));if(inWall(x,y))y=y<7?6.6:DESK[1];return[x,y]};
+const floor=(x,y)=>{x=Math.min(store().fac.includes('garden')?15.6:11,Math.max(.4,x));y=Math.min(10.8,Math.max(3.8,y));if(inWall(x,y))y=y<7.4?6.9:7.9;return[x,y]};
 mapEl.addEventListener('click',e=>{if(!M||e.target.closest('button'))return;const b=mapEl.getBoundingClientRect();walk(M.me,...floor((e.clientX-b.left+M.cx)/M.s,(e.clientY-b.top+M.cy)/M.s))});
-addEventListener('keydown',e=>{if(!M||!$('mall').hidden||!$('parent').hidden||!$('end').hidden)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const x=Math.min(15.6,Math.max(.4,M.me.x+d[0])),y=Math.min(10.8,Math.max(3.4,M.me.y+d[1]));if(!inWall(x,y))walk(M.me,x,y)});
+addEventListener('keydown',e=>{if(!M||!$('mall').hidden||!$('book').hidden||!$('parent').hidden||!$('end').hidden)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const x=M.me.x+d[0],y=M.me.y+d[1];if(!inWall(x,y))walk(M.me,...floor(x,y))});
 
-/* 店長：拿貨、補貨、交給客人 */
-const putBack=()=>{const S=store();for(const k of M.me.items)S.shelf[k]++;M.me.items=[];save()};
-async function useStand(k){
-  const m=M,me=M.me,S=store(),[x,y]=standAt(k);sPop();if(!await walk(me,x,y+.35)||M!==m)return;
-  if(me.box){if(fill(me,k))barTip('補好了！');return}
-  if(!M.selling){speak(full(k));barTip(`${WORDS[k].zh}　${k}`);return}
-  if(!S.shelf[k]){sHmm();barTip(S.stock?'這格空了，去倉庫搬一箱貨來補':'倉庫也沒貨了，要進貨');return}
-  if(me.items.length>1)S.shelf[me.items.shift()]++;
-  S.shelf[k]--;me.items.push(k);save();drawCarry(me);refresh();sPop();const c=M.cust;
-  barTip(c?.ready&&state(c).every(Boolean)?'拿齊了！回櫃台交給客人':c?.ready&&!c.want.some(w=>w.k===k)?'客人沒有要這個喔':'拿到了，還差一樣');
+/* 廚房：選菜、煮、拿起來 */
+const spill=ks=>{store().stock+=ks.length;save()}; // 沒送出去的菜退回食材
+const putBack=()=>{for(const a of[M.me,M.till])if(a){spill(a.items);a.items=[]}for(const u in M.job)if(M.job[u]){spill([M.job[u].k]);M.job[u]=null}};
+const closePick=()=>$('pick')?.remove();
+async function useStation(u){
+  const m=M,me=M.me,D=STN[u];sPop();closePick();if(!await walk(me,D.x,D.y+.85)||M!==m)return;
+  const j=M.job[u];if(j?.ok)return take(u,me);if(j){barTip('正在煮，等一下');return}
+  if(!M.selling){barTip('開門營業後，就可以做'+D.zh);return}
+  if(!waiting()){barTip(M.cust?.st==='order'?'先去幫客人點餐':'等客人來了再做');return}
+  const ks=store().menu.filter(k=>DISH[k].at===u);if(ks.length===1)return cook(u,ks[0],me);
+  barTip('要做哪一樣？');const box=document.createElement('div');box.id='pick';$('acts2').append(box);
+  for(const k of ks){const b=document.createElement('button');b.dataset.k=k;b.lang='en';b.innerHTML=dart(k)+k;b.setAttribute('aria-label',DISH[k].zh);b.onclick=()=>{closePick();if(M===m)cook(u,k,me)};box.append(b)}
 }
-async function useStore(){
-  const m=M,me=M.me,S=store();sPop();if(!await walk(me,...PICK)||M!==m)return;
-  if(me.box)return;if(!S.stock){sHmm();barTip('倉庫空了，要進貨');return}
-  if(Object.values(S.shelf).every(n=>n>=FULL)){barTip('貨架都是滿的，不用補');return}
-  putBack();me.box=true;drawCarry(me);refresh();barTip('搬到一箱貨，點要補的貨架');
+function reclaim(){ // 食材用完時，把沒人要的菜退回來
+  if(!waiting())return;const need=M.cust.want.filter(w=>!w.ok).map(w=>w.k),keep=k=>{const i=need.indexOf(k);if(i<0)return false;need.splice(i,1);return true};
+  M.me.items=M.me.items.filter(k=>keep(k)||(spill([k]),false));drawCarry(M.me);for(const u in M.job){const j=M.job[u];if(j?.ok&&!keep(j.k)){spill([j.k]);M.job[u]=null}}
 }
-function fill(a,k){const S=store(),n=Math.max(0,Math.min(FULL-S.shelf[k],S.stock));if(!n&&a===M.me&&S.stock){barTip('這格是滿的，換一格');return false}S.shelf[k]+=n;S.stock-=n;a.box=false;save();drawCarry(a);if(a===M.me)sYes();refresh();check();return true}
-async function serve(){
-  const m=M,me=M.me,c=M.cust;if(!c?.ready)return;sPop();if(!await walk(me,...DESK)||M!==m||!c.ready)return;
-  let hit=false;for(const w of c.want)if(!w.ok){const i=me.items.indexOf(w.k);if(i>=0){me.items.splice(i,1);w.ok=hit=true}}
-  drawCarry(me);bubble(c);
-  if(!hit){sHmm();c.e.classList.add('no');setTimeout(()=>c.e.classList.remove('no'),550);barTip('去部門拿客人要的東西');M.hint=true;drawOrder();const w=c.want.find(w=>!w.ok).k;speak(UNITS[WORDS[w].u].line(w));return}
+function cook(u,k,who){
+  const m=M,S=store();if(M.job[u])return false;if(!S.stock)reclaim();if(!S.stock){if(who===M.me){sHmm();barTip('沒有食材了，要先買食材')}refresh();return false}
+  S.stock--;save();const T=S.fac.includes('quick')?1800:3600,j=M.job[u]={k,t0:performance.now(),end:performance.now()+T,ok:false};sPop();refresh();if(who===M.me){barTip(`正在做${DISH[k].zh}…`);speak(DISH[k].say)}
+  setTimeout(()=>{if(M!==m||M.job[u]!==j)return;j.ok=true;tone([[988,0,.12],[1319,.1,.25]],'triangle');refresh();const me=M.me,D=STN[u];
+    if(who===me&&Math.hypot(me.x-D.x,me.y-D.y-.85)<.3&&!me.e.classList.contains('go'))take(u,me);else if(!M.till)barTip(`${DISH[k].zh}做好了，去拿吧`)},T);
+  return true;
+}
+function take(u,a){
+  const j=M.job[u];if(!j?.ok)return false;if(a.items.length>1)spill([a.items.shift()]);M.job[u]=null;a.items.push(j.k);drawCarry(a);refresh();
+  if(a===M.me){sPop();if(!waiting())barTip('拿好了');else{const st=state(M.cust);barTip(!M.cust.want.some(w=>!w.ok&&w.k===j.k)?'客人沒有點這個喔':st.includes('')?'拿到了，還差一樣':st.includes('cook')?'另一樣還在煮':'做好了！端給客人')}}
+  return true;
+}
+/* 客人：一次只來一位。坐下 → 點餐 → 上菜 → 吃 → 付錢 */
+const line=c=>`I want ${DISH[c.want[0].k].say}, please.`+(c.want[1]?` And ${DISH[c.want[1].k].say}, please.`:'');
+const tapGuest=()=>{const c=M?.cust;if(c?.st==='order')takeOrder(M.me);else if(c?.st==='wait')serve(M.me);else if(c)walk(M.me,...serveAt(c.tb))};
+async function takeOrder(a){
+  const m=M,c=M.cust;if(c?.st!=='order')return;if(a===M.me)sPop();if(!await walk(a,...serveAt(c.tb))||M!==m||c.st!=='order')return;
+  c.st='talk';drawOrder();await speak('May I help you?');if(M!==m)return;c.st='wait';trim(c);if(!c.want.length)return noFood(c);bubble(c);M.hint=false;drawOrder();barTip(line(c));speak(line(c));
+  setTimeout(()=>{if(M===m&&M.cust===c&&waiting()){M.hint=true;drawOrder()}},9000);
+}
+async function serve(a){
+  const m=M,c=M.cust;if(!waiting())return;closePick();if(a===M.me)sPop();if(!await walk(a,...serveAt(c.tb))||M!==m||!waiting()||M.cust!==c)return;
+  let hit=false;for(const w of c.want)if(!w.ok){const i=a.items.indexOf(w.k);if(i>=0){a.items.splice(i,1);w.ok=hit=true}}
+  drawCarry(a);onTable(c);bubble(c);refresh();
+  if(!hit){if(a!==M.me)return;sHmm();c.e.classList.add('no');setTimeout(()=>c.e.classList.remove('no'),550);barTip(line(c));M.hint=true;drawOrder();speak(line(c));return}
   if(c.want.some(w=>!w.ok)){sPop();barTip('還差一樣');return}
-  done(c);
+  dine(c);
 }
-async function done(c){
-  const m=M;c.ready=false;drawOrder();c.e.classList.add('yes');sYes();speak('Thank you.');c.e.querySelector('.want')?.remove();c.items=c.want.map(w=>w.k);drawCarry(c);pay(c.want.length);
-  await wait(900);if(M!==m)return;c.e.classList.remove('yes');M.cust=null;await walk(c,16.8,FRONT[1],5);if(M===m)leave(c);
+const onTable=c=>{M.tbl[c.tb].querySelector('.on').innerHTML=c.want.filter(w=>w.ok).map(w=>dart(w.k)).join('')};
+const bubble=c=>{c.e.querySelector('.want')?.remove();if(c.st==='order')c.e.insertAdjacentHTML('beforeend','<div class="want ask">!</div>');else if(c.st==='wait')c.e.insertAdjacentHTML('beforeend',`<div class="want">${c.want.map(w=>`<span class="${w.ok?'ok':''}">${dart(w.k)}</span>`).join('')}</div>`)};
+async function dine(c){
+  const m=M,S=store();c.st='eat';bubble(c);closePick();drawOrder();sYes();barTip('Here you are.');M.served++;S.sold+=c.want.length;
+  const n=S.guests[c.p]=(S.guests[c.p]||0)+1;save();c.e.classList.add('yes');await speak('Here you are.');if(M!==m)return;c.e.classList.remove('yes');c.e.classList.add('eat');const yum=Math.random()<.5?'Yummy!':"It's delicious.";barTip(yum);speak(yum);await wait(1900);if(M!==m)return;
+  c.e.classList.remove('eat');M.tbl[c.tb].querySelector('.on').innerHTML='';let coins=c.want.reduce((a,w)=>a+DISH[w.k].sell,0);const tipped=S.fac.includes('jar')&&Math.random()<.4;if(tipped)coins++;
+  if(n===3){M.mail.push(c.p);coins+=5}
+  c.st='pay';pay(coins,c);barTip((n===3?'客人送你一封感謝信！':tipped?'客人多給了小費！':'')+(M.till?'服務生來收錢了':'點桌上的金幣，收錢！'));speak('Thank you.');
 }
-const bubble=c=>{c.e.querySelector('.want')?.remove();c.e.insertAdjacentHTML('beforeend',`<div class="want">${c.want.map(w=>`<span class="${w.ok?'ok':''}">${artOf(w.k)}</span>`).join('')}</div>`)};
-// 客人把金幣放在櫃台上；有收銀員就由他走過來收
-function pay(n){
-  const m=M,S=store();S.sold+=n;db.coins+=n;pending+=n;M.earned+=n;save();barTip(M.till?'收銀員來收錢了':'點櫃台上的金幣，收錢！');
-  for(let i=0;i<n;i++){const b=document.createElement('button');b.className='coin';b.style.left=`calc(var(--s)*8 + ${(i-(n-1)/2)*54}px)`;b.innerHTML=COIN;b.setAttribute('aria-label','收金幣');
-    b.onclick=()=>{b.remove();pending--;purse();buyState();tone([[880,0,.1],[1319,.07,.25]],'triangle');$('purse').classList.remove('up');$('purse').offsetWidth;$('purse').classList.add('up');if(!M.world.querySelector('.coin'))setTimeout(()=>{if(M===m)nextGuest()},700)};
-    if(M.till)b.disabled=true;M.world.append(b)}
-  if(M.till)tillRun(m);
+// 客人把金幣放在桌上；有服務生就由他來收
+function drop(n,x,y,cls,fn){ // 每枚金幣一個按鈕，超過 4 枚就併成一堆
+  const m=M,k=Math.min(n,4);let left=n;for(let i=0;i<k;i++){const v=i===k-1?left:1;left-=v;const b=document.createElement('button');b.className='coin at '+cls;b.style.left=`calc(var(--s)*${x} + ${(i-(k-1)/2)*50}px)`;b.style.top=`calc(var(--s)*${y})`;b.innerHTML=COIN+(v>1?`<span class="tag2">×${v}</span>`:'');b.setAttribute('aria-label','收金幣');
+    b.onclick=()=>{b.remove();if(M!==m)return;pending-=v;purse();buyState();tone([[880,0,.1],[1319,.07,.25]],'triangle');$('purse').classList.remove('up');$('purse').offsetWidth;$('purse').classList.add('up');if(!M.world.querySelector('.coin.'+cls))fn?.()};M.world.append(b)}
 }
-async function tillRun(m){
-  if(!await walk(m.till,7.2,DESK[1],4.5))return;
-  for(const b of m.world.querySelectorAll('.coin')){await wait(220);if(M!==m)return;b.disabled=false;b.click()}
-  walk(m.till,...TILL,4.5);
+function pay(n,c){
+  const m=M;db.coins+=n;pending+=n;M.earned+=n;save();drop(n,TABLES[c.tb][0],TABLES[c.tb][1]-.75,'due',()=>bye(c));
+  if(M.till)(async()=>{if(!await walk(m.till,...serveAt(c.tb),4.8))return;for(const b of m.world.querySelectorAll('.coin.due')){await wait(200);if(M!==m)return;b.click()}walk(m.till,...TILL,4.8)})();
 }
-// 補貨員：客人要的先補，再補快沒了的
-async function helperRun(m){
-  const S=store();
-  while(M===m&&m.selling){
-    const asked=m.cust?.ready?m.cust.want.filter(w=>!w.ok).map(w=>w.k):[],low=Object.keys(WORDS).filter(k=>!S.shelf[k]).sort((a,b)=>asked.includes(b)-asked.includes(a))[0];
-    if(!low||!S.stock){await wait(400);continue}
-    if(!await walk(m.helper,...PICK,5.5))return;await wait(200);if(M!==m)return;m.helper.box=true;drawCarry(m.helper);const[x,y]=standAt(low);
-    if(!await walk(m.helper,x+.3,y+.4,5.5))return;fill(m.helper,low);await wait(200);
+async function bye(c){
+  const m=M;c.st='bye';if(m.focus===c)m.focus=null;c.e.classList.remove('sit');M.cust=null;barTip('Good-bye!');speak('Good-bye!');soon();
+  await walk(c,...enterAt(c.tb),5);if(M!==m)return;
+  if(store().fac.includes('garden')){await walk(c,12.2+Math.random()*2.6,9.2,4.5);if(M!==m)return;if(Math.random()<.35&&M.selling){db.coins++;pending++;M.earned++;save();drop(1,c.x,c.y,'gift')}c.e.classList.add('yes');await wait(1500);if(M!==m)return;c.e.classList.remove('yes');await walk(c,16.9,9.6,4.5)}
+  else await walk(c,...DOOR,5);if(M===m)leave(c);
+}
+/* 招攬客人：點三下馬上來，不點也會自己來 */
+function soon(){
+  const m=M;if(!M.selling)return;if(!M.left||!store().stock&&db.coins<LOAD_COST&&!anyMade())return closing();
+  let n=0;const go=()=>{clearTimeout(t);$('ad')?.remove();if(M===m&&!M.cust)nextGuest()},t=setTimeout(go,6000);$('ad')?.remove();
+  btn2('ad','big','招攬客人',()=>{sPop();$('ad').textContent=['招攬客人','再點兩下','再點一下'][++n]||'';if(n>2)go()});
+}
+const anyMade=()=>M.me.items.length||Object.values(M.job).some(Boolean);
+function nextGuest(){
+  const m=M,S=store();if(!M.selling||M.cust)return;
+  const l=Object.keys(GUEST).filter(comes),p=shuffle(l.filter(p=>p!==M.lastPet)).sort((a,b)=>(S.guests[a]?1:0)-(S.guests[b]?1:0)+(Math.random()-.5)*2.4)[0]||l[0];M.lastPet=p;M.left--;
+  const fav=GUEST[p].fav,a=Math.random()<.5?fav:shuffle(S.menu)[0],o=shuffle(S.menu.filter(k=>DISH[k].at!==DISH[a].at))[0],want=Math.random()<.5&&o?[a,o]:[a];
+  const c=M.cust=actor(p,DOOR,'cust');Object.assign(c,{p,st:'walk',tb:Math.random()*3|0,want:want.map(k=>({k,ok:false}))});c.e.onclick=tapGuest;if(!M.till){M.focus=c;M.free=false}c.e.setAttribute('aria-label',GUEST[p].zh);
+  barTip(S.guests[p]?`${GUEST[p].zh}來了！`:`新客人${GUEST[p].zh}來了！`);
+  (async()=>{if(!await walk(c,...enterAt(c.tb),4.8)||M!==m)return;const[x,y]=seat(c.tb);c.e.classList.add('sit');c.x=x;c.y=y;put(c);c.st='order';bubble(c);drawOrder();const t=DISH[want[0]].at==='drink'?"I'm thirsty.":"I'm hungry.";barTip(t+(M.till?'':'　點客人，幫他點餐'));speak(t)})();
+}
+// 食材不夠又沒錢時，客人少點一些
+function trim(c){const S=store();if(db.coins>=LOAD_COST)return;reclaim();const can=S.stock+M.me.items.length+Object.values(M.job).filter(Boolean).length;if(can<c.want.length)c.want.length=can}
+function noFood(c){c.st='bye';M.cust=null;c.e.querySelector('.want')?.remove();closing()}
+/* 服務生：點餐、端菜 */
+async function waiterRun(m){
+  const a=m.till;while(M===m&&m.selling){
+    const c=m.cust;if(c?.st==='order'){await wait(500);if(M===m)await takeOrder(a)}
+    else if(waiting()){
+      const need=c.want.filter(w=>!w.ok).map(w=>w.k);if(a.items.some(k=>need.includes(k))&&(a.items.length>=need.length||!Object.values(m.job).some(j=>j&&need.includes(j.k))&&!m.helper)){await serve(a)}
+      else{const u=Object.keys(m.job).find(u=>m.job[u]?.ok&&need.includes(m.job[u].k)&&!a.items.includes(m.job[u].k));if(u){if(await walk(a,STN[u].x+.7,STN[u].y+.85,5.5)&&M===m)take(u,a)}else if(a.items.some(k=>need.includes(k))&&!Object.values(m.job).some(Boolean)&&!state(c,[...a.items]).includes(''))await serve(a)}
+    }
+    if(M===m)await wait(200);
   }
 }
-/* 客人：一次只來一位 */
-const visitors=()=>shuffle(Object.keys(PETS).filter(p=>![KEEPER,'frog','koala'].includes(p)));
-function nextGuest(){
-  const m=M,S=store();if(!M.selling||M.cust)return;if(!M.left||!goodsOf()&&db.coins<LOAD_COST)return closing();
-  const have=shuffle(Object.keys(WORDS)).sort((a,b)=>!!S.shelf[b]-!!S.shelf[a]),n=Math.random()<.5?2:1;
-  const want=S.stock&&Math.random()<.3?shuffle(have).slice(0,n):have.slice(0,n);
-  const p=visitors().find(p=>p!==M.lastPet);M.lastPet=p;M.left--;M.hint=false;const c=M.cust=actor(p,[-.8,FRONT[1]],'cust');Object.assign(c,{ready:false,want:want.map(k=>({k,ok:false}))});
-  c.e.setAttribute('aria-label','客人要'+want.map(k=>WORDS[k].zh).join('和'));c.e.onclick=serve;
-  barTip('客人來了！');
-  walk(c,...FRONT,4.8).then(ok=>{if(!ok||M!==m)return;c.ready=true;bubble(c);check();if(!c.ready)return;barTip('看看客人要什麼，去部門拿');drawOrder();const k=c.want[0].k;speak(UNITS[WORDS[k].u].line(k));setTimeout(()=>{if(M===m&&M.cust===c&&c.ready){M.hint=true;drawOrder()}},9000)});
-}
-// 沒貨又沒錢時，客人改買店裡有的
-function check(){
-  const c=M?.cust,S=store();if(!M?.selling||!c?.ready||S.stock||db.coins>=LOAD_COST)return;
-  const left={...S.shelf};for(const k of M.me.items)left[k]++;let ch=false;
-  for(const w of c.want)if(!w.ok){if(left[w.k]>0){left[w.k]--;continue}ch=true;const o=Object.keys(WORDS).find(k=>left[k]>0);if(o){w.k=o;left[o]--}else w.gone=true}
-  if(!ch)return;c.want=c.want.filter(w=>!w.gone);if(c.want.some(w=>!w.ok)){bubble(c);drawOrder()}else if(c.want.length)done(c);else{c.ready=false;c.e.querySelector('.want')?.remove();M.cust=null;closing()}
+/* 廚師：煮客人點的菜 */
+async function chefRun(m){
+  const a=m.helper;while(M===m&&m.selling){
+    if(waiting()){const st=state(m.cust),i=m.cust.want.findIndex((w,i)=>!st[i]&&!m.job[DISH[w.k].at]);if(i>=0&&(store().stock||db.coins<LOAD_COST)){const k=m.cust.want[i].k,u=DISH[k].at;if(await walk(a,STN[u].x-.7,STN[u].y+.85,5.5)&&M===m&&waiting()&&!state(m.cust)[i])cook(u,k,a);await wait(250);continue}}
+    await wait(200);
+  }
 }
 function closing(){
-  if(!M?.selling)return;const m=M;M.selling=false;putBack();M.me.box=false;drawCarry(M.me);
-  setTimeout(()=>{if(M!==m)return;sWin();$('endH').textContent='今天的生意做完了！';$('got').hidden=true;$('gifts').innerHTML='';
-    $('endP').textContent=`招待了 ${m.n-m.left} 位客人，收到 ${m.earned} 枚金幣。`+(db.coins<LOAD_COST?'想進更多貨，就去學習賺金幣。':'');
-    $('openShop').textContent='回到店裡';$('openShop').hidden=false;$('openShop').onclick=()=>shopHome();$('endBtns').hidden=false;$('end').hidden=false;$('openShop').focus({preventScroll:true})},700);
+  if(!M?.selling)return;const m=M;M.selling=false;putBack();closePick();$('ad')?.remove();$('buy')?.remove();drawCarry(M.me);refresh();
+  setTimeout(()=>{if(M!==m)return;sWin();pending=0;purse();$('endH').textContent='今天營業結束！';$('got').hidden=true;$('gifts').innerHTML='';
+    for(const p of m.mail){const[t,z]=GUEST[p].mail,b=document.createElement('button');b.className='letter';b.innerHTML=pet(p)+`${GUEST[p].zh}的感謝信<b lang="en">${t}</b>${z}`;b.onclick=()=>speak(t);$('gifts').append(b)}
+    $('endP').textContent=`招待了 ${m.served} 位客人，收到 ${m.earned} 枚金幣。`+(db.coins<LOAD_COST?'想買更多食材，就去學習賺金幣。':'');
+    $('openShop').textContent='回到餐廳';$('openShop').hidden=false;$('openShop').onclick=()=>shopHome();$('endBtns').hidden=false;$('end').hidden=false;$('openShop').focus({preventScroll:true});if(m.mail.length)speak(GUEST[m.mail[0]].mail[0])},900);
 }
 function enterShop(){run++;playing=false;open=false;cur=null;hush();micOff();$('bubble').className='hide';for(const i of['street','end','talk','prog','learnBar','counter','yard'])$(i).hidden=true;$('home').hidden=false}
-function shopHome(){enterShop();if(M)closeRoom();buildMap(false);menu();measure();refresh();camera(M)}
+function shopHome(){enterShop();if(M)closeRoom();store();buildMap(false);menu();measure();refresh();camera(M)}
 function biz(){
   enterShop();if(M)closeRoom();playing=true;buildMap(true);$('acts2').innerHTML='';barTip('開門了！');measure();refresh();camera(M);
-  M.n=M.left=crowd();M.earned=0;const m=M;if(M.helper)helperRun(m);setTimeout(()=>{if(M===m)nextGuest()},500);
+  M.left=crowd();M.served=M.earned=0;M.mail=[];const m=M;if(M.helper)chefRun(m);if(M.till)waiterRun(m);setTimeout(()=>{if(M===m)nextGuest()},500);
 }
-// 用金幣買裝飾、雇店員
+// 用金幣學新菜、買設備、雇店員、買裝飾
 function mall(msg){
-  const S=store();$('mallH').textContent='裝飾和店員';$('mallCoins').innerHTML=COIN+db.coins;
-  $('mallMsg').textContent=msg||`今天會來 ${crowd()} 位客人。`+(crowd()<8?'每買兩樣裝飾，每天多一位客人。':'');
-  const draw=(id,ks,list,art,name)=>{$(id).innerHTML='';for(const k of ks){
+  const S=store();$('mallH').textContent='升級餐廳';$('mallCoins').innerHTML=COIN+db.coins;
+  $('mallMsg').textContent=msg||`餐廳有 ★${stars()}，每天來 ${crowd()} 位客人。`+(crowd()<8?'星星越多，客人越多。':'');
+  const draw=(id,ks,list,art,name,done)=>{$(id).innerHTML='';for(const k of ks){
     const own=list.includes(k)||db.decos.includes(k),lack=PRICE[k]-db.coins,b=document.createElement('button');b.className='ware'+(own?' own':'');b.dataset.k=k;b.disabled=own||lack>0;
-    b.innerHTML=art(k)+name(k)+`<small>${own?(STAFF[k]?'上班中':'已擁有'):COIN+PRICE[k]+(lack>0?`　還差 ${lack}`:'')}</small>`;
-    b.onclick=()=>{if(b.disabled||list.includes(k)||db.coins<PRICE[k])return;db.coins-=PRICE[k];list.push(k);save();sWin();shopHome();mall(STAFF[k]?`${STAFF[k].zh}來上班了，以後會${STAFF[k].does}！`:`${(DECOS[k]||FIT[k]).zh}放到店裡了！回到店裡後，拖到你喜歡的地方。`);M.world.querySelector(`.prop[data-k=${k}]`)?.classList.add('new');$('closeMall').focus({preventScroll:true})};
-    $(id).append(b)}};
-  draw('wStaff',Object.keys(STAFF),S.staff,k=>pet(STAFF[k].pet),k=>`${STAFF[k].zh}<small>${STAFF[k].does}</small>`);
-  draw('wDeco',[...Object.keys(DECOS),...Object.keys(FIT)].sort((a,b)=>PRICE[a]-PRICE[b]),S.items,k=>svg((DECOS[k]||FIT[k]).art,'-4 -4 108 112'),k=>(DECOS[k]||FIT[k]).zh);
+    b.innerHTML=art(k)+name(k)+`<small>${own?(STAFF[k]?'上班中':DISH[k]?'會做了':'已擁有'):COIN+PRICE[k]+(lack>0?`　還差 ${lack}`:'')}</small>`;
+    b.onclick=()=>{if(b.disabled||list.includes(k)||db.coins<PRICE[k])return;const was=Object.keys(GUEST).filter(comes);db.coins-=PRICE[k];list.push(k);save();sWin();const now=Object.keys(GUEST).filter(p=>comes(p)&&!was.includes(p));if(DISH[k])speak(DISH[k].say);const y=$('mall').scrollTop;shopHome();mall(done(k)+(now.length?`　新客人${now.map(p=>GUEST[p].zh).join('、')}會來了！`:''));$('mall').scrollTop=y;M.world.querySelector(`.prop[data-k="${k}"]`)?.classList.add('new');$('closeMall').focus({preventScroll:true})};
+    $(id).append(b)}},cheap=(a,b)=>PRICE[a]-PRICE[b];
+  draw('wDish',Object.keys(DISH).sort(cheap),S.menu,dart,k=>`${DISH[k].zh}<span class="en" lang="en">${k}</span>`,k=>`學會做${DISH[k].zh}了！`);
+  draw('wFac',Object.keys(FAC),S.fac,k=>svg(FAC[k].art),k=>`${FAC[k].zh}<small>${FAC[k].does}</small>`,k=>`${FAC[k].zh}裝好了！`);
+  draw('wStaff',Object.keys(STAFF),S.staff,k=>pet(STAFF[k].pet),k=>`${STAFF[k].zh}<small>${STAFF[k].does}</small>`,k=>`${STAFF[k].zh}來上班了！`);
+  draw('wDeco',[...Object.keys(DECOS),...Object.keys(FIT)].sort(cheap),S.items,k=>svg((DECOS[k]||FIT[k]).art,'-4 -4 108 112'),k=>(DECOS[k]||FIT[k]).zh,k=>`${(DECOS[k]||FIT[k]).zh}放好了！回到餐廳後，拖到你喜歡的地方。`);
   $('mall').hidden=false;$('closeMall').onclick=()=>{$('mall').hidden=true;$('mallBtn')?.focus({preventScroll:true})};
+}
+// 客人圖鑑：誰來過、最愛吃什麼、感謝信
+function book(){
+  const S=store();$('bookMsg').textContent=`認識了 ${Object.keys(GUEST).filter(p=>S.guests[p]).length}/${Object.keys(GUEST).length} 位客人。同一位客人來 3 次，會送你一封感謝信。`;$('wBook').innerHTML='';
+  for(const[p,g]of Object.entries(GUEST)){const n=S.guests[p]||0,b=document.createElement('button');b.className='ware who'+(n?' own':' dark');b.dataset.k=p;b.disabled=n<3;
+    b.innerHTML=pet(p)+(n?g.zh:'？？？')+`<small>${n?`來過 ${n} 次・愛吃${DISH[g.fav].zh}`:comes(p)?'快要來了':!S.menu.includes(g.fav)?`學會做${DISH[g.fav].zh}就會來`:`餐廳有 ★${g.star} 就會來`}</small>`+(n>2?`<span class="mail" lang="en">${g.mail[0]}</span>`:'');b.onclick=()=>speak(g.mail[0]);$('wBook').append(b)}
+  $('book').hidden=false;$('closeBook').onclick=()=>{$('book').hidden=true;quiet();$('bookBtn')?.focus({preventScroll:true})};$('closeBook').focus({preventScroll:true});
 }
 /* ---------- 收尾與商店街 ---------- */
 function finish(got,units,review,won){
   playing=false;cur=null;clearTimeout(idle);sWin();$('endH').textContent='完成了！今天好棒';$('gifts').innerHTML='';
   $('got').innerHTML=got.map(k=>`<span>${k}</span>`).join('');$('got').hidden=!got.length;
-  $('endP').textContent=`學習賺到 ${won} 枚金幣！可以拿去進貨、裝飾店面、雇店員。`;
-  $('openShop').hidden=false;$('openShop').textContent='去開店';$('openShop').onclick=()=>{wake();shopHome()};
+  $('endP').textContent=`學習賺到 ${won} 枚金幣！可以拿去買食材、學新菜、佈置餐廳。`;
+  $('openShop').hidden=false;$('openShop').textContent='去餐廳';$('openShop').onclick=()=>{wake();shopHome()};
   $('endBtns').hidden=false;$('end').hidden=false;$('openShop').focus({preventScroll:true});
 }
-function street(){
-  run++;playing=false;open=false;cur=null;hush();micOff();flyOff();closeRoom();tip('');
-  for(const i of['end','talk','home','prog','counter','learnBar'])$(i).hidden=true;$('yard').hidden=true;$('street').hidden=false;$('shops').innerHTML='';
-  for(const[u,U]of Object.entries(UNITS)){
-    const ks=keysOf(u),n=ks.filter(learnedWord).length,b=document.createElement('button');b.className='shop';b.dataset.u=u;b.style.setProperty('--c',U.c);
-    b.innerHTML=`<span class="pic">${ks.slice(0,2).map(k=>WORDS[k].art).join('')}</span><strong>${U.les}</strong><small>第 ${U.n} 課・學會 ${n}/${ks.length}</small>`;b.onclick=()=>{wake();play([u])};$('shops').append(b);
+let backTo='main',view='main';
+const count=ks=>`學會 ${ks.filter(learnedWord).length}/${ks.length}`;
+function street(v='main'){
+  view=v;run++;playing=false;open=false;cur=null;hush();micOff();flyOff();closeRoom();tip('');purse();
+  for(const i of['end','talk','prog','counter','learnBar','yard'])$(i).hidden=true;$('street').hidden=false;$('home').hidden=v==='main';$('goStore').hidden=v!=='main';
+  const box=$('shops'),R=$('review'),G=GRADES[v];box.innerHTML='';box.className=G?'topics':'';$('street').className='sheet'+(G?' long':'');$('street').scrollTop=0;
+  const tile=(id,c,html,fn)=>{const b=document.createElement('button');b.className='shop';b.dataset.u=id;b.style.setProperty('--c',c);b.innerHTML=html;b.onclick=()=>{wake();fn()};box.append(b)};
+  const rev=(on,off,fn)=>{R.hidden=v==='main';R.disabled=!fn;R.textContent=fn?on:off;R.onclick=()=>{wake();fn?.()}};
+  if(v==='main'){
+    $('stH').textContent='小兔餐廳';$('streetTip').textContent='學英文賺金幣，開一家動物最愛的餐廳';rev();
+    tile('book','#ef5d9b',`<span class="pic">${WORDS.nine.art}${WORDS.happy.art}</span><strong>課本</strong><small>第 1–4 課・${count(LESSON)}</small>`,()=>street('book'));
+    for(const[g,p]of [[1,['cat','apple']],[2,['music','police']],[3,['earth','newspaper']]])tile(g,GRADES[g].c,`<span class="pic">${p.map(k=>WORDS[k].art).join('')}</span><strong>${GRADES[g].zh}</strong><small>${count(gradeKeys(g))}</small>`,()=>street(g));
+  }else if(v==='book'){
+    $('stH').textContent='課本單字';$('streetTip').textContent='選一課來練習';
+    for(const[u,U]of Object.entries(UNITS))tile(u,U.c,`<span class="pic">${keysOf(u).slice(0,2).map(k=>WORDS[k].art).join('')}</span><strong>${U.les}</strong><small>第 ${U.n} 課・${count(keysOf(u))}</small>`,()=>play([u]));
+    const p=Object.keys(UNITS).filter(u=>db.played[u]);rev('綜合複習','學過兩課，就能綜合複習',p.length>1&&(()=>play(p,true)));
+  }else{
+    const ks=gradeKeys(+v);voiceFile(+v);$('stH').textContent=G.zh+'單字';$('streetTip').textContent=`一次學 5 個字・${count(ks)}`;
+    for(const t of TOPICS.filter(t=>t.g===+v)){const n=t.keys.filter(learnedWord).length;tile('t'+t.id,G.c,`<em>${t.e}</em><strong>${t.zh}</strong><small>${count(t.keys)}</small><i style="--p:${n/t.keys.length*100}%"></i>`,()=>playWords(t.keys,v))}
+    const old=ks.filter(seenWord);rev('複習學過的字','學過 5 個字，就能複習',old.length>4&&(()=>playWords(old,v,true)));
   }
-  const p=Object.keys(UNITS).filter(u=>db.played[u]);purse();$('review').disabled=p.length<2;$('review').textContent=p.length<2?'學過兩課，就能綜合複習':'綜合複習';
 }
-$('goStore').innerHTML=pet(KEEPER)+'<span>去百貨開店</span>';$('goStore').onclick=()=>{wake();shopHome()};
-$('order').onclick=()=>serve();
+$('goStore').innerHTML=pet(KEEPER)+'<span>去餐廳開店</span>';$('goStore').onclick=()=>{wake();shopHome()};
+$('order').onclick=()=>serve(M.me);
 // 手機和平板要在點擊時先啟動聲音
 const HUSH='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function wake(){sPop();if(!voDone){voEl.dataset.say='';voEl.src=HUSH;voEl.play().catch(()=>{})}if(synth){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)}}
-$('review').onclick=()=>{wake();play(Object.keys(UNITS).filter(u=>db.played[u]),true)};
-$('home').onclick=$('rest').onclick=()=>street();
+$('home').onclick=()=>street(!$('street').hidden||M?'main':backTo);$('rest').onclick=()=>street(backTo);
 
 /* ---------- 家長頁：按住才會打開 ---------- */
 let holdT;const pb=$('parentBtn');
@@ -1019,10 +1200,11 @@ function drawVoices(){
   $('voiceNote').textContent='「柔和女聲」每台裝置聽起來都一樣，不用連網。其他是這台裝置內建的聲音。';
 }
 function drawParent(){
-  const all=Object.keys(WORDS),T=['沒練過','還不熟','答對','熟悉'],C=['','','mid','good'];
-  $('parSum').textContent=`單字學會 ${all.filter(learnedWord).length}/${all.length}（拼、讀、聽最近一次都一次答對）。玩完 ${db.games} 次。開店賣出 ${db.store?.sold||0} 份。`;
+  const T=['沒練過','還不熟','答對','熟悉'],C=['','','mid','good'];
+  $('parSum').textContent=`「學會」是指拼、讀、聽最近一次都一次答對。玩完 ${db.games} 次，餐廳送出 ${db.store?.sold||0} 份餐點。`;
   drawVoices();
-  $('stats').innerHTML=Object.entries(UNITS).map(([u,U])=>`<h3>第 ${U.n} 課 ${U.name}</h3><table><thead><tr><th>單字</th>${Object.values(SKILLS).map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${keysOf(u).map(k=>`<tr><td><span class="en" lang="en">${k}</span> ${WORDS[k].zh}</td>${Object.keys(SKILLS).map(s=>{const l=level(k,s);return `<td><span class="tag ${C[l]}">${T[l]}</span></td>`}).join('')}</tr>`).join('')}</tbody></table><table><thead><tr><th>句子</th><th>念過</th><th>意思</th></tr></thead><tbody>${U.says.map(([t,z])=>{const r=db.says[t]||{read:0,mean:[]};return `<tr><td><span class="en" lang="en">${t}</span> ${z}</td><td>${r.read} 次</td><td><span class="tag ${r.mean.length?r.mean.at(-1)?'good':'':''}">${r.mean.length?r.mean.at(-1)?'懂了':'還不熟':'沒練過'}</span></td></tr>`}).join('')}</tbody></table>`).join('');
+  const weakBox=ks=>{const w=ks.filter(k=>seenWord(k)&&Object.keys(SKILLS).some(s=>level(k,s)===1));return `<p class="fine">${w.length?`還不熟的 ${w.length} 個字${w.length>40?'（列出 40 個）':''}：`:'目前沒有答錯的字'}</p>`+(w.length?`<div class="weak">${w.slice(0,40).map(k=>`<span><span class="en" lang="en">${k}</span> ${WORDS[k].zh}</span>`).join('')}</div>`:'')};
+  $('stats').innerHTML=Object.entries(GRADES).map(([g,G])=>{const ks=gradeKeys(+g);return `<h3>${G.zh}單字：${count(ks)}，練過 ${ks.filter(seenWord).length}</h3>${weakBox(ks)}`}).join('')+Object.entries(UNITS).map(([u,U])=>`<h3>課本第 ${U.n} 課 ${U.les}</h3><table><thead><tr><th>單字</th>${Object.values(SKILLS).map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${keysOf(u).map(k=>`<tr><td><span class="en" lang="en">${k}</span> ${WORDS[k].zh}</td>${Object.keys(SKILLS).map(s=>{const l=level(k,s);return `<td><span class="tag ${C[l]}">${T[l]}</span></td>`}).join('')}</tr>`).join('')}</tbody></table><table><thead><tr><th>句子</th><th>念過</th><th>意思</th></tr></thead><tbody>${U.says.map(([t,z])=>{const r=db.says[t]||{read:0,mean:[]};return `<tr><td><span class="en" lang="en">${t}</span> ${z}</td><td>${r.read} 次</td><td><span class="tag ${r.mean.length?r.mean.at(-1)?'good':'':''}">${r.mean.length?r.mean.at(-1)?'懂了':'還不熟':'沒練過'}</span></td></tr>`}).join('')}</tbody></table>`).join('');
   $('rate').value=db.rate;rateText();$('parent').scrollTop=0;
 }
 const rateText=()=>{$('rateV').textContent=db.rate<=.7?'慢':db.rate<=.85?'適中':'正常'};
@@ -1031,7 +1213,7 @@ $('rate').oninput=e=>{db.rate=+e.target.value;rateText();save()};
 $('tryVoice').onclick=()=>speak("What color is it? It's purple. Good job!");
 $('closePar').onclick=()=>{$('parent').hidden=true;quiet();if(open&&cur?.say&&!cur.silent)ask(0)};
 $('reset').onclick=e=>{const b=e.target;if(b.dataset.sure){delete b.dataset.sure;db={...fresh(),voice:db.voice,spk:db.spk,rate:db.rate};save();$('parent').hidden=true;b.textContent='清除所有紀錄';street()}else{b.dataset.sure=1;b.textContent='再按一次就清除';setTimeout(()=>{delete b.dataset.sure;b.textContent='清除所有紀錄'},4000)}};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('parent').hidden&&!$('mall').hidden)$('closeMall').click();else if(e.key==='Escape'&&!$('parent').hidden)$('closePar').click()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('parent').hidden&&!$('mall').hidden)$('closeMall').click();else if(e.key==='Escape'&&$('parent').hidden&&!$('book').hidden)$('closeBook').click();else if(e.key==='Escape'&&!$('parent').hidden)$('closePar').click()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){quiet();clearTimeout(idle);micOff()}else if(open&&cur?.say&&!cur.silent&&$('parent').hidden)ask(0)});
 if(synth)synth.onvoiceschanged=()=>{if(!$('parent').hidden)drawVoices()};
 street();
